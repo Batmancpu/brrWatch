@@ -1,3 +1,17 @@
+## 2026-12-06 — Current Zenith execution handoff (audit complete)
+
+Implementation is authorized by the owner in this Work chat. Continue sequentially through all applicable batches in `docs/ZENITH_MASTER_IMPLEMENTATION.md`, then publish one consolidated permanent-signed GitHub Release. Do not ask for routine batch approval. Preserve package `io.github.batmancpu.watchcompanion`, the pinned certificate in `docs/RELEASE_PROCESS.md`, main-only exact-parent updates, the existing privacy boundary, truthful health data, and all existing BLE safety gates. Never enable watch-face upload or add commands/permissions/background operations as part of visual work.
+
+**Live baseline:** main `8dd4439a569b046b75ddde68db32ab7850e516a2` (verified 2026-12-06; documentation-only parent of the current v0.4.8 release source). Latest successful build run 47628255464 and signed publication run 47628255544 were for `9c3d37bbef243d601094f7e976217881bcc3e151`. Latest public release: v0.4.8, versionCode 13, exact pinned production certificate, APK SHA-256 `11e59ae932378638591e1ecc1dbe4b943f3ca994b779b17d223d945f7a5f0bb0`. No active run at audit time.
+
+**Environment:** No local Android SDK/Gradle, no local authenticated GitHub CLI. Use the connected GitHub API to read files, create blobs/trees/commits, and update `main` only when the current ref equals the expected parent. Existing Android Actions uses JDK 17, Gradle 8.9, SDK/build-tools 35. Debug workflow is path-filtered to `companion/**`; final signing workflow triggers only via its guarded release-prefix path. Poll each exact push commit’s workflow to terminal status, inspect logs/steps and repair failures.
+
+**Source/licensing audit:** brrMusic current main `20be225bed5f188312915fe7a1449d3312e8b338`, GPL-3.0, with design behavior described in its `GUIDELINES.md`. brrWatch has no root LICENSE. No code or third-party libraries will be copied; new UI primitives must be independently authored. See `docs/BRRMUSIC_UI_PARITY.md` for source-to-destination map and honest status.
+
+**Completed:** Batch 1 live repo/reference/source/workflow/license audit; source and safety boundaries recorded in project docs. No app code or physical watch operation changed/performed. No build was triggered by this documentation-only batch.
+
+**Next:** Batch 2 central appearance schema and tokens with runtime binding and pure tests, in one exact-parent commit including this prompt, `docs/PROJECT_STATE.md`, `docs/SESSION_LOG.md`, and parity ledger. After CI succeeds, proceed in order to the single shared watch renderer, glass surfaces, wallpaper, rings/health, navigation, Settings, regressions, and final release.
+
 ## 2026-12-06 — Zenith master UI implementation handoff
 
 Owner directs a new Work chat to execute the full standalone plan in [docs/ZENITH_MASTER_IMPLEMENTATION.md](docs/ZENITH_MASTER_IMPLEMENTATION.md), including exact sanitized appearance preset, 16 sequential implementation batches, CI repairs and one consolidated signed Obtainium release. This documentation-only checkpoint contains no implementation changes. Start from live main, audit both repositories, preserve watch safety and use Actions when local Gradle is unavailable. Do not report completion until the release is verified. Previous scratch-only ring prototype was not committed or validated.
