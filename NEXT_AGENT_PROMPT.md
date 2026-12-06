@@ -1,3 +1,7 @@
+## 2026-12-06 — Batch 4 watch material refinement in progress
+
+Batch 3 renderer commit `4852fc5582c1076ce88eeae2959da1d703dcde26` passed exact Android Actions run `47678841310`: `:companion:testDebugUnitTest`, `:companion:assembleDebug`, APK signature/alignment/package/SDK/privacy checks, artifact upload, and all post-job cleanup completed successfully. The shared renderer uses the exact 240×286 default display ratio. Batch 4 now refines black-metal edges and strap attachment details in the same reusable surface. This remains a phone-only illustration; no physical display or watch action. CI for Batch 4 is pending; poll to terminal.
+
 ## 2026-12-06 — Batch 3 watch renderer in progress
 
 Batch 2's repair commit `1099fbf1069f8af98d43803da7b0f09fb3df811d` passed exact Android Actions run `47678268713`: `:companion:testDebugUnitTest`, `:companion:assembleDebug`, signature, zipalign, package/SDK, privacy assertions and artifact upload all succeeded. The initial run `47678029934` failed only the color-unit assertion and is documented with the fix.

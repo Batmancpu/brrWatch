@@ -1,3 +1,7 @@
+## 2026-12-06 — Zenith batch 4: watch material refinement
+
+Batch 3 source `4852fc5582c1076ce88eeae2959da1d703dcde26` passed exact run `47678841310` through unit tests, debug APK assembly, apksigner, zipalign, package/SDK/privacy metadata and artifact upload. It replaced the flat case with a shared Canvas/Compose renderer used in Watch and Customize and added exact physical 240×286 geometry tests. Batch 4 adds limited case highlights and attachment bridges while retaining black-metal and matte-black strap treatment. Exact workflow pending. No physical visual inspection.
+
 ## 2026-12-06 — Zenith batch 3: shared watch renderer
 
 Batch 2 appearance system is verified: first run 47678029934 failed a single new test assertion caused by treating Compose Color's packed bits as ARGB; repair run 47678268713 passed `:companion:testDebugUnitTest`, `:companion:assembleDebug`, APK signature, alignment, SDK/package metadata, privacy checks and artifact upload. Repair source commit: 1099fbf1069f8af98d43803da7b0f09fb3df811d.

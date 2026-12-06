@@ -16,6 +16,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
@@ -50,6 +51,9 @@ internal fun PremiumWatchRenderer(
     }
     val bezelBrush = remember {
         Brush.linearGradient(listOf(Color(0xFF08090B), Color(0xFF1D1F23), Color(0xFF050607)))
+    }
+    val lugBrush = remember {
+        Brush.verticalGradient(listOf(Color(0xFF282A2F), Color(0xFF0B0C0E), Color(0xFF202226)))
     }
     val displayRatio = width.coerceAtLeast(1).toFloat() / height.coerceAtLeast(1)
     BoxWithConstraints(modifier.widthIn(max = 236.dp).fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -87,12 +91,31 @@ internal fun PremiumWatchRenderer(
                             size = Size(size.width, size.height),
                             cornerRadius = CornerRadius(radius)
                         )
+                        val lugWidth = size.width * .27f
+                        val lugHeight = size.height * .045f
+                        val lugRadius = lugHeight * .38f
+                        // Short attachment bridges visually join the matte strap to the case.
+                        drawRoundRect(lugBrush, topLeft = Offset(size.width * .12f, 0f),
+                            size = Size(lugWidth, lugHeight), cornerRadius = CornerRadius(lugRadius))
+                        drawRoundRect(lugBrush, topLeft = Offset(size.width * .61f, 0f),
+                            size = Size(lugWidth, lugHeight), cornerRadius = CornerRadius(lugRadius))
+                        drawRoundRect(lugBrush, topLeft = Offset(size.width * .12f, size.height - lugHeight),
+                            size = Size(lugWidth, lugHeight), cornerRadius = CornerRadius(lugRadius))
+                        drawRoundRect(lugBrush, topLeft = Offset(size.width * .61f, size.height - lugHeight),
+                            size = Size(lugWidth, lugHeight), cornerRadius = CornerRadius(lugRadius))
                         val inset = size.width * (5f / 220f)
                         drawRoundRect(
                             bezelBrush,
                             topLeft = Offset(inset, inset),
                             size = Size(size.width - inset * 2f, size.height - inset * 2f),
                             cornerRadius = CornerRadius((radius - inset).coerceAtLeast(0f))
+                        )
+                        drawRoundRect(
+                            Brush.verticalGradient(listOf(Color.White.copy(alpha = .14f), Color.Transparent, Color.Black.copy(alpha = .30f))),
+                            topLeft = Offset(inset, inset),
+                            size = Size(size.width - inset * 2f, size.height - inset * 2f),
+                            cornerRadius = CornerRadius((radius - inset).coerceAtLeast(0f)),
+                            style = Stroke(width = size.width * .0035f)
                         )
                     }
                     Box(

@@ -34,3 +34,8 @@ Actions run `47678029934` compiled production code, then reported 97/98 tests pa
 ## Batch 3 — reusable physical-watch illustration
 
 **brrWatch source/destinations:** `WatchFacePreview.kt:PremiumWatchRenderer`, `WatchFacePreview.kt:WatchFacePreview`, `CompanionActivity.kt:WatchTab`; tests in `PremiumWatchGeometryTest.kt`. **Classification:** new procedural Compose Canvas/Box renderer, independently authored; no source image, GPL code, or bitmap art transferred. A single renderer supplies a curved black-metal case, matte strap and crown with the application display clipped at the verified ratio. Used in Watch and Customize. The screen content remains local; the renderer does not receive BLE state. Crop gesture and local export path remain unchanged. Geometry unit tests cover 240×286, scale and alternate dimensions. Source build/UI screenshot/physical appearance validation is pending; no photo-level match is claimed.
+
+
+### Batch 4 — black-metal surface details
+
+Updated `WatchFacePreview.kt:PremiumWatchRenderer` with low-contrast case rim reflections and short strap attachment bridges, using the existing shared render path. The details are original Compose drawing and do not add image assets or a dependency. Geometry and application-level rendering share the same profile; visual resource/performance review remains pending. Batch 3 CI run 47678841310 passed; Batch 4 CI not yet known.

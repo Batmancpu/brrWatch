@@ -441,3 +441,10 @@ Run `47678029934` for source `7c6e33c863790c0c1eddfa831a1eb855f462e836` failed i
 **Batch 2 CI:** initial Actions run `47678029934` failed after production compilation at one newly written JUnit assertion. Root cause: the test treated Compose Color's packed representation as ARGB. The follow-up source commit `1099fbf1069f8af98d43803da7b0f09fb3df811d` passed run `47678268713`. The exact job completed SUCCESS: `:companion:testDebugUnitTest`, `:companion:assembleDebug`, APK signing verification, zipalign, package/SDK/label and forbidden-permission assertions, version-name extraction, artifact upload. Debug artifact ID 15999916142; archive SHA-256 e2d24434494d8fc8fba56a2a783efcea4d9ea52b3b43c60f8251dc764e68e974 (artifact ZIP digest, not APK digest).
 
 **Batch 3:** Added shared `PremiumWatchRenderer` (presentation-only) and exact display geometry utility in `WatchFacePreview.kt`; dashboard and wallpaper preview now share it. New tests cover default 240×286 ratio, proportional scaling and alternate profile. Existing crop interaction and local PNG export are retained. This source workflow is pending. No physical watch/device UI action or visual screenshot check.
+
+
+## 2026-12-06 — Batch 3 renderer verification and Batch 4 refinement
+
+**Batch 3 verification:** Source commit `4852fc5582c1076ce88eeae2959da1d703dcde26`; exact Actions run `47678841310` SUCCESS. Unit test and debug assemble tasks, APK signature and alignment, package/SDK/label/forbidden-permission checks, and artifact upload succeeded; all post steps completed. Production run is not implied. No emulator screenshot or physical rendering check.
+
+**Batch 4 changes:** Added subtle case-edge stroke and integrated black-metal attachment bridges to the reusable watch renderer. Color, case, attachment, crown and strap remain procedural. No BLE, operation, permission, crop/export or signing change. CI pending. No physical watch operation or hardware edit.

@@ -1,5 +1,20 @@
 # Test matrix — updated 2026-12-06
 ## Current Zenith execution checkpoint
+Batch 2 repair run `47678268713` and Batch 3 run `47678841310` completed SUCCESS. Batch 3 exercised `:companion:testDebugUnitTest`, `:companion:assembleDebug`, apksigner, zipalign, SDK/package/label/privacy assertions, artifact upload, and cleanup. Exact run was for source `4852fc5582c1076ce88eeae2959da1d703dcde26`. Batch 4 renderer material refinement and CI are pending. No emulator screenshot, performance profile or physical case comparison has been performed.
+
+| Area | Automated | Visual/device evidence |
+|---|---|---|
+| Approved appearance preset/runtime | Batch 2 CI 47678268713 passed | Visual comparison pending |
+| Shared 240×286 watch renderer | Geometry tests and build passed in 47678841310 | Phone screenshot and physical watch resemblance pending |
+| Watch case/strap materials | Changes in Batch 4 | CI and visual rendering pending |
+| Wallpaper transform/export | Existing tests retained | Photo picker and exported PNG check pending |
+| Activity rings/data lifecycle | Not yet implemented | Pending |
+| Glass materials/navigation/controls | Partial, with appearance schema foundation | Visual/interaction parity pending |
+| Settings/search/accessibility | Partial baseline | Responsive/TalkBack/reduced-motion review pending |
+| BLE operation isolation | Existing safety/policy code untouched by UI batches | No physical operation in this task |
+
+# Test matrix — updated 2026-12-06
+## Current Zenith execution checkpoint
 Batch 2 appearance foundation: source `7c6e33c863790c0c1eddfa831a1eb855f462e836` failed run `47678029934` only at a new color assertion; repair `1099fbf1069f8af98d43803da7b0f09fb3df811d` passed exact run `47678268713`. Unit test task, debug APK assembly, apksigner verification, zipalign, package/SDK metadata, forbidden permission checks, version extraction, and artifact upload succeeded. Artifact ID `15999916142` (ZIP SHA-256 `e2d24434494d8fc8fba56a2a783efcea4d9ea52b3b43c60f8251dc764e68e974`, not the APK digest). Batch 3 watch renderer geometry tests and CI are pending. No emulator screenshot or physical watch UI validation was performed.
 
 ## Master visual implementation checklist
