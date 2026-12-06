@@ -50,33 +50,37 @@ internal enum class PhoneAppearance(val title: String) {
 internal val LocalPhoneReducedMotion = staticCompositionLocalOf { false }
 
 @Composable
-internal fun BRLiquidTheme(appearance: PhoneAppearance = PhoneAppearance.SYSTEM, reducedMotion: Boolean = false, content: @Composable () -> Unit) {
+internal fun BRLiquidTheme(appearance: PhoneAppearance = PhoneAppearance.SYSTEM, reducedMotion: Boolean = false,
+                           preset: ZenithAppearancePreset = ZenithAppearancePreset.APPROVED,
+                           content: @Composable () -> Unit) {
     val dark = when (appearance) {
         PhoneAppearance.SYSTEM -> isSystemInDarkTheme()
         PhoneAppearance.LIGHT -> false
         PhoneAppearance.DARK -> true
     }
+    val tokens = ZenithColorTokens.forTheme(dark)
     val colors = if (dark) darkColorScheme(
-        primary = Color(0xFFA5CAFF), onPrimary = Color(0xFF102B50),
-        primaryContainer = Color(0xFF243F64), onPrimaryContainer = Color(0xFFD9E9FF),
-        background = Color(0xFF090E17), onBackground = Color(0xFFF0F4FA),
-        surface = Color(0xFF182333), onSurface = Color(0xFFF0F4FA),
-        surfaceVariant = Color(0xFF243247), onSurfaceVariant = Color(0xFFB7C5D8),
-        outline = Color(0xFF8195AD)
+        primary = tokens.accent, onPrimary = Color.White,
+        primaryContainer = Color(0xFF40201F), onPrimaryContainer = Color(0xFFFFDAD5),
+        background = tokens.background, onBackground = tokens.primaryText,
+        surface = tokens.elevated, onSurface = tokens.primaryText,
+        surfaceVariant = tokens.glassTint, onSurfaceVariant = tokens.secondaryText,
+        outline = Color(0xFF77777F)
     ) else lightColorScheme(
-        primary = Color(0xFF225CA7), onPrimary = Color.White,
-        primaryContainer = Color(0xFFD6E5FD), onPrimaryContainer = Color(0xFF102E58),
-        background = Color(0xFFF2F5FA), onBackground = Color(0xFF192636),
-        surface = Color(0xFFFCFDFF), onSurface = Color(0xFF192636),
-        surfaceVariant = Color(0xFFE1E9F4), onSurfaceVariant = Color(0xFF42556D),
-        outline = Color(0xFF657C98)
+        primary = tokens.accent, onPrimary = Color.White,
+        primaryContainer = Color(0xFFFFDAD5), onPrimaryContainer = Color(0xFF410002),
+        background = tokens.background, onBackground = tokens.primaryText,
+        surface = tokens.elevated, onSurface = tokens.primaryText,
+        surfaceVariant = tokens.glassTint, onSurfaceVariant = tokens.secondaryText,
+        outline = Color(0xFF79777A)
     )
     MaterialTheme(colorScheme = colors) {
         Box(Modifier.fillMaxSize().background(colors.background).background(
             Brush.verticalGradient(listOf(colors.primaryContainer.copy(alpha = if (dark) .42f else .72f), colors.background, colors.background))
         )) {
             // Explicit base prevents transparent content from inheriting window color.
-            CompositionLocalProvider(LocalContentColor provides colors.onBackground, LocalPhoneReducedMotion provides reducedMotion) {
+            CompositionLocalProvider(LocalContentColor provides colors.onBackground, LocalPhoneReducedMotion provides reducedMotion,
+                LocalZenithAppearance provides preset.copy(reduceAnimation = reducedMotion)) {
                 content()
             }
         }
@@ -86,14 +90,16 @@ internal fun BRLiquidTheme(appearance: PhoneAppearance = PhoneAppearance.SYSTEM,
 @Composable
 internal fun GlassPanel(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     val colors = MaterialTheme.colorScheme
+    val preset = LocalZenithAppearance.current
     val shape = RoundedCornerShape(26.dp)
-    val dark = colors.background == Color(0xFF090E17)
+    val dark = colors.background == Color(0xFF08090B)
+    val panelTint = if (preset.liquidGlass) preset.custom.tint else if (preset.frostedGlass) 0.82f else 1f
     Box(modifier.clip(shape).background(
-        Brush.verticalGradient(listOf(colors.surface.copy(alpha = .98f),
-            colors.surface.copy(alpha = .87f), colors.surfaceVariant.copy(alpha = .47f)))
+        Brush.verticalGradient(listOf(colors.surface.copy(alpha = (.98f * panelTint).coerceIn(0f, 1f)),
+            colors.surface.copy(alpha = (.87f * panelTint).coerceIn(0f, 1f)), colors.surfaceVariant.copy(alpha = (.47f * panelTint).coerceIn(0f, 1f))))
     ).border(1.dp, Brush.linearGradient(listOf(
-        Color.White.copy(alpha = if (dark) .24f else .92f),
-        colors.outline.copy(alpha = if (dark) .30f else .18f),
+        Color.White.copy(alpha = (if (dark) .24f else .92f) * preset.custom.rim),
+        colors.outline.copy(alpha = (if (dark) .30f else .18f) * preset.custom.rim),
         colors.outline.copy(alpha = .09f)
     )), shape)) {
         CompositionLocalProvider(LocalContentColor provides colors.onSurface) { content() }
@@ -105,14 +111,16 @@ internal fun GlassTabBar(items: List<String>, selectedIndex: Int, backdrop: Phon
     if (items.isEmpty()) return
     val colors = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(40.dp)
-    Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp), contentAlignment = Alignment.Center) {
+        val bar = LocalZenithAppearance.current.bar
+    Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(start = bar.sideMargin.dp, end = bar.sideMargin.dp,
+        top = 8.dp, bottom = bar.bottomLift.dp), contentAlignment = Alignment.Center) {
         BoxWithConstraints(
             Modifier.widthIn(max = 580.dp).fillMaxWidth().shadow(6.dp, shape, clip = false).clip(shape).samplePhoneBackdrop(backdrop).background(
                 Brush.verticalGradient(listOf(
                     colors.surface.copy(alpha = if (backdrop != null) .70f else 1f),
                     colors.surfaceVariant.copy(alpha = if (backdrop != null) .56f else .96f)
                 ))
-            ).border(1.dp, Brush.verticalGradient(listOf(colors.outline.copy(alpha = .70f), colors.outline.copy(alpha = .24f))), shape).padding(5.dp)
+            ) .border(1.dp, Brush.verticalGradient(listOf(colors.outline.copy(alpha = .70f), colors.outline.copy(alpha = .24f))), shape).padding(bar.tabPadding.dp)
         ) {
             val width = maxWidth / items.size
             val reduced = LocalPhoneReducedMotion.current
@@ -129,7 +137,7 @@ internal fun GlassTabBar(items: List<String>, selectedIndex: Int, backdrop: Phon
                         scaleX = 1f + stretch * .16f
                         scaleY = 1f - stretch * .08f
                     }
-                    .clip(shape).background(Brush.verticalGradient(listOf(colors.primaryContainer, colors.primaryContainer.copy(alpha = .68f))))
+                     .padding(bar.pillInset.dp).clip(shape).background(Brush.verticalGradient(listOf(colors.primaryContainer, colors.primaryContainer.copy(alpha = .68f))))
                     .border(1.dp, Brush.verticalGradient(listOf(colors.primary.copy(alpha = .48f), colors.primary.copy(alpha = .13f))), shape))
             }
             Row(Modifier.fillMaxWidth().selectableGroup()) {
@@ -145,7 +153,7 @@ internal fun GlassTabBar(items: List<String>, selectedIndex: Int, backdrop: Phon
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically)
                     ) {
-                        PhoneTabIcon(index, tint)
+                        PhoneTabIcon(index, tint, bar.tabIconSize.dp)
                         Text(title, style = MaterialTheme.typography.labelSmall,
                             fontWeight = if (index == selectedIndex) FontWeight.SemiBold else FontWeight.Normal,
                             color = tint, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
@@ -222,8 +230,8 @@ internal fun GlassOutlineButton(onClick: () -> Unit, enabled: Boolean = true, co
 }
 
 @Composable
-private fun PhoneTabIcon(index: Int, color: Color) {
-    Canvas(Modifier.size(22.dp)) {
+private fun PhoneTabIcon(index: Int, color: Color, iconSize: androidx.compose.ui.unit.Dp = 22.dp) {
+    Canvas(Modifier.size(iconSize)) {
         val u = size.width / 24f
         val stroke = Stroke(width = 1.8f * u, cap = StrokeCap.Round)
         fun point(x: Float, y: Float) = Offset(x * u, y * u)

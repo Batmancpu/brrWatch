@@ -153,7 +153,16 @@ class CompanionActivity : ComponentActivity() {
         reducedMotion = appearancePrefs.getBoolean("reduced_motion", false)
         opticalGlass = appearancePrefs.getBoolean("optical_glass", true)
         autoConnectOnLaunch = appearancePrefs.getBoolean("auto_connect_on_launch", true)
-        setContent { BRLiquidTheme(appearance, reducedMotion) { CompanionScreen() } }
+        setContent {
+            BRLiquidTheme(
+                appearance = appearance,
+                reducedMotion = reducedMotion,
+                preset = ZenithAppearancePreset.APPROVED.copy(
+                    liquidGlass = opticalGlass,
+                    reduceAnimation = reducedMotion
+                )
+            ) { CompanionScreen() }
+        }
         if (autoConnectOnLaunch && savedInstanceState == null) withPermissions {
             if (!autoConnectOnLaunch || isDestroyed) return@withPermissions
             if (bluetoothOn()) client.scan(autoConnect = true)
