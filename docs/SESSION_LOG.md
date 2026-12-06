@@ -431,10 +431,6 @@ Exact release source and tag: 9c3d37bbef243d601094f7e976217881bcc3e151. Debug wo
 
 
 
-## 2026-12-06 — Zenith batch 2 appearance foundation
+## 2026-12-06 — Batch 2 color assertion repair
 
-**Starting main:** `ae17953a1608095f063d2304a4ecd4c0d259fab9`; exact-parent check passed immediately before commit construction. **Changes:** added `ZenithAppearance.kt` with a typed, full-fidelity approved preset schema and centralized light/dark semantic colors; integrated the preset into `BRLiquidTheme`, `GlassPanel` and existing tab-bar geometry in `BRLiquidUi.kt`; bound existing saved liquid-glass and reduced-motion preferences in `CompanionActivity.kt`; added `ZenithAppearanceTest.kt` for exact default flags, Float precision/sentinels, bar geometry and color-role separation. Updated `NEXT_AGENT_PROMPT.md`, `docs/PROJECT_STATE.md`, and `docs/BRRMUSIC_UI_PARITY.md` in this commit.
-
-**Safety/privacy:** no watch client, call site, permission, manifest, data export, network or version/signing configuration changed. No physical hardware action. brrMusic code not copied. The UI material remains a partial layered-gradient implementation; this batch is a token/config foundation and does not claim Liquid Glass parity.
-
-**Validation:** local Gradle/Android SDK not available. Unit test source is added per the user-authorized test workflow; exact GitHub debug Actions run must be polled to terminal and failures repaired before proceeding. Visual/emulator and physical acceptance not performed. **Next:** after passing CI, batch 3 shared watch renderer and exact geometry tests.
+Run `47678029934` for source `7c6e33c863790c0c1eddfa831a1eb855f462e836` failed in `:companion:testDebugUnitTest` after `:companion:compileDebugKotlin` succeeded. All but one of 98 unit tests passed. The failing assertion at `ZenithAppearanceTest.kt:40` converted Compose's packed 64-bit color value to Int as though it were Android ARGB. The repair compares exact Compose Color values, preserving behavior and avoiding an Android conversion dependency in JVM tests. Repair workflow pending. No production runtime code implicated; no hardware operation performed.

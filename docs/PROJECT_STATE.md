@@ -1,6 +1,6 @@
-## 2026-12-06 — Zenith batch 2: appearance foundation
+## 2026-12-06 — Batch 2 CI repair
 
-Starting exact parent: `ae17953a1608095f063d2304a4ecd4c0d259fab9` (audit commit). This batch adds the typed approved Zenith preset with its supplied Float values, centralized dark/light UI roles, and runtime mapping of saved liquid-glass/reduced-motion settings into theme and shared glass panels/navigation spacing. This is an independent implementation: brrMusic main `20be225bed5f188312915fe7a1449d3312e8b338` is GPL-3.0 and brrWatch has no root license, so no brrMusic code/dependencies were transferred. Added unit coverage for approved defaults, representative precision/sentinel/geometry values and semantic color separation. Changes are confined to the Android UI/theme/tests; no manifest, permission, BLE, watch-operation, export or signing changes. Exact debug workflow is pending. Build/test result must be recorded after polling. Next: only after green CI, implement the shared black-metal watch renderer and geometry tests.
+Exact debug run `47678029934` for `7c6e33c863790c0c1eddfa831a1eb855f462e836` failed at `:companion:testDebugUnitTest` after Kotlin compilation succeeded; 97/98 tests passed. One newly added test converted Compose's packed color value as if it were ARGB. Root cause was an invalid test assertion, not application code. This repair changes the assertion to compare Compose Color values directly. Exact rerun workflow pending; if it passes, continue Batch 3. No app behavior or safety boundary changed.
 
 ## 2026-12-06 — Zenith master UI implementation handoff
 

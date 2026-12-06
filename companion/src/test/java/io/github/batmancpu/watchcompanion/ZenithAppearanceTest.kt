@@ -1,5 +1,6 @@
 package io.github.batmancpu.watchcompanion
 
+import androidx.compose.ui.graphics.Color
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -37,9 +38,9 @@ class ZenithAppearanceTest {
 
     @Test fun healthAndConnectionColorsRemainIndependentOfAccent() {
         val dark = ZenithColorTokens.forTheme(dark = true)
-        assertEquals(0xFFFF453A.toInt(), dark.accent.value.toLong().toInt())
-        assertEquals(0xFF35D479.toInt(), dark.connected.value.toLong().toInt())
-        assertEquals(0xFFFFAD32.toInt(), dark.warning.value.toLong().toInt())
-        assertEquals(0xFFFF4655.toInt(), dark.error.value.toLong().toInt())
+        assertEquals(Color(0xFFFF453A), dark.accent)
+        assertEquals(Color(0xFF35D479), dark.connected)
+        assertEquals(Color(0xFFFFAD32), dark.warning)
+        assertEquals(Color(0xFFFF4655), dark.error)
     }
 }

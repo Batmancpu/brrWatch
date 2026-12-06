@@ -1,10 +1,6 @@
-## 2026-12-06 — Batch 2 appearance foundation in progress
+## 2026-12-06 — Batch 2 test repair in progress
 
-Starting parent: `ae17953a1608095f063d2304a4ecd4c0d259fab9` (batch 1 source/license/workflow audit). The owner authorized continued implementation in this chat. Batch 2 adds an independently authored central appearance schema preserving every approved preset value, light/dark semantic tokens, and runtime binding into the existing theme, panel, and bottom navigation geometry. It also adds exact-default unit tests. No brrMusic source or dependency is copied (reference GPL-3.0; brrWatch has no root license). No BLE client/callbacks, manifest permissions, hardware behavior, version, signing configuration, or export path changes.
-
-Source workflow status: pending for this exact commit at commit time. Poll the `Build T700 Companion APK` run triggered by this push until terminal; inspect job/steps/logs and repair source issues before starting Batch 3. No physical watch operation is performed. Visual/renderer validation remains pending.
-
-Next after green CI: Batch 3 create one cached presentation-only black-metal watch renderer, use it in Watch and Customize, and test exact 120:143 display geometry. Preserve the existing photo crop/export path and keep all watch uploads disabled.
+Batch 2 commit `7c6e33c863790c0c1eddfa831a1eb855f462e836` compiled, but exact Actions run `47678029934` failed: 97/98 unit tests passed; `ZenithAppearanceTest.healthAndConnectionColorsRemainIndependentOfAccent` failed because the test converted Compose's packed color representation to an ARGB int incorrectly. Production code compiled successfully. Repair compares Compose Color values directly; no production logic was implicated. This repair's CI is pending. Poll the exact push run to terminal and inspect results. Do not proceed to Batch 3 until green.
 
 ## 2026-12-06 — Zenith master UI implementation handoff
 
