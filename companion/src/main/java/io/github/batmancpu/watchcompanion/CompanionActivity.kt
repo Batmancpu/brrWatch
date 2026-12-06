@@ -783,20 +783,32 @@ class CompanionActivity : ComponentActivity() {
 
     @Composable private fun WallpaperTab() {
         val connected = watch.connection == "Connected"
-        Section("Wallpaper studio · phone only") {
-            Text("Choose an original design or import a photo. All editing and export happen on this phone.")
-            LocalWallpaperGallery(selectedName = localWallpaperName, available = !imageLoading, onSelect = ::selectLocalWallpaper)
-            Text("The crop preview and PNG export are local. Watch upload is not enabled: the exact model font/template and this firmware's normal-transfer completion response are still unverified. No photo or watch-changing command is sent here.")
-            GlassActionButton(enabled = !imageLoading, onClick = { chooseFace.launch("image/*") }) {
-                Text(if (imageLoading) "Loading…" else "Choose phone image")
-            }
-            Text(localWallpaperName ?: "No wallpaper selected", style = MaterialTheme.typography.titleMedium)
+        Section("Watch preview · phone only") {
+            Text("This illustrates the selected local design. It does not change the watch.")
             WatchFacePreview(faceBitmap, faceCrop, faceWidth.toInt(), faceHeight.toInt()) { faceCrop = it }
-            Text(faceSource?.let { "Loaded preview: " + it.width + " × " + it.height } ?: "Choose a photo to begin")
+            Text("Display target: $faceWidth × $faceHeight pixels",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
+            faceSource?.let { Text("Photo source: ${it.width} × ${it.height} pixels") }
+        }
+        Section("Choose a local wallpaper") {
+            Text("Original designs and imported photos stay on this phone.")
+            LocalWallpaperGallery(selectedName = localWallpaperName, available = !imageLoading, onSelect = ::selectLocalWallpaper)
+            GlassOutlineButton(enabled = !imageLoading, onClick = { chooseFace.launch("image/*") }) {
+                Text(if (imageLoading) "Loading photo…" else "Choose a phone photo")
+            }
+            Text(localWallpaperName ?: "No wallpaper selected",
+                style = MaterialTheme.typography.titleMedium)
+        }
+        Section("Crop and export") {
+            Text("Pinch, drag, or use the crop controls below the preview. Export produces a PNG at exactly $faceWidth × $faceHeight pixels.")
             GlassActionButton(enabled = faceBitmap != null && !imageLoading,
                 onClick = { saveFace.launch("T700-offline-face-preview.png") }) {
-                Text("Export cropped PNG — local only")
+                Text("Export PNG · local only")
             }
+            Text("Nothing is sent to the watch.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Section("Display information · read only") {
             Text(if (watch.dialWidth != null) {
@@ -811,8 +823,8 @@ class CompanionActivity : ComponentActivity() {
             }
             Text(watch.dialResult)
         }
-        Section("Upload status") {
-            Text("Watch uploads are disabled for this Android-only overhaul. Preview and PNG export do not change the physical watch.")
+        Section("Watch upload") {
+            Text("Unavailable. This editor only creates local previews and PNG files; it does not send images to the watch.")
         }
     }
 

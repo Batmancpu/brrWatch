@@ -183,18 +183,28 @@ internal fun WatchFacePreview(bitmap: Bitmap?, crop: FaceCrop, width: Int, heigh
     val latestUpdate by rememberUpdatedState(onCrop)
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
         PremiumWatchRenderer(width, height) {
-            Canvas(Modifier.matchParentSize()
-                .pointerInput(bitmap) {
-                if (bitmap != null) detectTransformGestures { _, pan, zoom, _ ->
-                    val old = latestCrop
-                    val nextZoom = (old.zoom * zoom).coerceIn(1f, 5f)
-                    val rect = FaceLab.cropRect(bitmap.width, bitmap.height, size.width.toFloat(), size.height.toFloat(), old.copy(zoom = nextZoom))
-                    val dx = ((rect.width - size.width) / 2f).coerceAtLeast(1f)
-                    val dy = ((rect.height - size.height) / 2f).coerceAtLeast(1f)
-                    latestUpdate(FaceCrop(nextZoom, (old.x + pan.x / dx).coerceIn(-1f, 1f), (old.y + pan.y / dy).coerceIn(-1f, 1f)))
+            if (bitmap != null) {
+                Canvas(Modifier.matchParentSize()
+                    .pointerInput(bitmap) {
+                        detectTransformGestures { _, pan, zoom, _ ->
+                            val old = latestCrop
+                            val nextZoom = (old.zoom * zoom).coerceIn(1f, 5f)
+                            val rect = FaceLab.cropRect(bitmap.width, bitmap.height, size.width.toFloat(), size.height.toFloat(), old.copy(zoom = nextZoom))
+                            val dx = ((rect.width - size.width) / 2f).coerceAtLeast(1f)
+                            val dy = ((rect.height - size.height) / 2f).coerceAtLeast(1f)
+                            latestUpdate(FaceCrop(nextZoom,
+                                (old.x + pan.x / dx).coerceIn(-1f, 1f),
+                                (old.y + pan.y / dy).coerceIn(-1f, 1f)))
+                        }
+                    }) {
+                    drawIntoCanvas { FaceLab.draw(it.nativeCanvas, bitmap, size.width, size.height, crop) }
                 }
-            }) {
-            if (bitmap != null) drawIntoCanvas { FaceLab.draw(it.nativeCanvas, bitmap, size.width, size.height, crop) }
+            } else {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text("LOCAL WALLPAPER\nPREVIEW", textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.labelMedium)
+                }
             }
         }
     }

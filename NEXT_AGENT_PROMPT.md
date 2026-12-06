@@ -1,3 +1,7 @@
+## 2026-12-06 — Batch 5 wallpaper studio layout in progress
+
+Batch 4 source `8d9303f38dcd028c89a4987d20bdc4f74031cee5` passed exact Android Actions run `47679142638`, including test, assembly, signature/alignment/package/privacy checks and artifact upload; all cleanup completed. Batch 5 rearranges the existing wallpaper editor around the shared watch preview, separates local gallery, photo import, crop/export and read-only display details, and keeps upload explicitly unavailable. It changes only phone UI. Crop and PNG implementation remain unchanged. CI pending; no photo picker/device validation claimed.
+
 ## 2026-12-06 — Batch 4 watch material refinement in progress
 
 Batch 3 renderer commit `4852fc5582c1076ce88eeae2959da1d703dcde26` passed exact Android Actions run `47678841310`: `:companion:testDebugUnitTest`, `:companion:assembleDebug`, APK signature/alignment/package/SDK/privacy checks, artifact upload, and all post-job cleanup completed successfully. The shared renderer uses the exact 240×286 default display ratio. Batch 4 now refines black-metal edges and strap attachment details in the same reusable surface. This remains a phone-only illustration; no physical display or watch action. CI for Batch 4 is pending; poll to terminal.

@@ -1,5 +1,20 @@
 # Test matrix — updated 2026-12-06
 ## Current Zenith execution checkpoint
+Batch 4 material renderer source `8d9303f38dcd028c89a4987d20bdc4f74031cee5` passed run `47679142638`: tests, debug assembly, APK signature/alignment, package/SDK/privacy checks and artifact upload succeeded. Batch 5 reworks only wallpaper screen hierarchy while retaining existing crop and exact-target PNG implementation; its exact CI is pending. No real photo picker or export was executed by this agent.
+
+| Area | Automated | Visual/device evidence |
+|---|---|---|
+| Appearance preset/runtime | Batch 2 repair run 47678268713 passed | Visual comparison pending |
+| Watch renderer/geometry | Batch 3 run 47678841310 passed | Actual screenshot/physical resemblance pending |
+| Watch material details | Batch 4 run 47679142638 passed | Physical material comparison pending |
+| Wallpaper layout | Batch 5 CI pending | Photo picker/editor screenshot pending |
+| Crop transform/export | Existing FaceCropTest and FaceLab path retained | Verify 240×286 PNG after user/device UI validation |
+| Activity rings/data lifecycle | Not implemented yet | Pending |
+| Navigation/Settings/material parity | Partial | Interaction/accessibility/visual checks pending |
+| BLE operation isolation | UI callbacks unchanged in batches 1–5 | No physical watch operation |
+
+# Test matrix — updated 2026-12-06
+## Current Zenith execution checkpoint
 Batch 2 repair run `47678268713` and Batch 3 run `47678841310` completed SUCCESS. Batch 3 exercised `:companion:testDebugUnitTest`, `:companion:assembleDebug`, apksigner, zipalign, SDK/package/label/privacy assertions, artifact upload, and cleanup. Exact run was for source `4852fc5582c1076ce88eeae2959da1d703dcde26`. Batch 4 renderer material refinement and CI are pending. No emulator screenshot, performance profile or physical case comparison has been performed.
 
 | Area | Automated | Visual/device evidence |

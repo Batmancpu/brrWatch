@@ -448,3 +448,10 @@ Run `47678029934` for source `7c6e33c863790c0c1eddfa831a1eb855f462e836` failed i
 **Batch 3 verification:** Source commit `4852fc5582c1076ce88eeae2959da1d703dcde26`; exact Actions run `47678841310` SUCCESS. Unit test and debug assemble tasks, APK signature and alignment, package/SDK/label/forbidden-permission checks, and artifact upload succeeded; all post steps completed. Production run is not implied. No emulator screenshot or physical rendering check.
 
 **Batch 4 changes:** Added subtle case-edge stroke and integrated black-metal attachment bridges to the reusable watch renderer. Color, case, attachment, crown and strap remain procedural. No BLE, operation, permission, crop/export or signing change. CI pending. No physical watch operation or hardware edit.
+
+
+## 2026-12-06 — Batch 4 verification and Batch 5 wallpaper layout
+
+**Batch 4 CI:** commit `8d9303f38dcd028c89a4987d20bdc4f74031cee5`; exact Android run `47679142638` completed SUCCESS. `:companion:testDebugUnitTest`, `:companion:assembleDebug`, apksigner, zipalign, package/SDK/label, forbidden-permission checks, and APK artifact upload all passed. No physical visual check.
+
+**Batch 5 changes:** wallpaper page is organized around the shared preview, then original designs/photo import, then crop/export and read-only display information. Empty preview is explicitly labeled as local. Display target/source sizes are shown. Physical transfer remains unavailable. Crop logic, image decoder, SAF selection, PNG generation and output dimensions are unchanged. No new permissions or BLE/client callbacks. CI pending. No physical or photo/file-picker action.

@@ -1,3 +1,7 @@
+## 2026-12-06 — Zenith batch 5: wallpaper studio hierarchy
+
+Batch 4 case material refinement passed exact Android run 47679142638 (source `8d9303f38dcd028c89a4987d20bdc4f74031cee5`); unit-test task, debug assemble, APK signature/alignment/metadata/privacy checks, artifact upload and cleanup all succeeded. Batch 5 now places the reusable watch preview first, separates the local wallpaper gallery/import controls from crop/export, shows the selected image dimensions and exact target size, and keeps physical upload unavailable. The existing crop transform and exact-size PNG exporter are unchanged. Exact CI run pending. No phone photo import, export or physical watch interaction was performed by this agent.
+
 ## 2026-12-06 — Zenith batch 4: watch material refinement
 
 Batch 3 source `4852fc5582c1076ce88eeae2959da1d703dcde26` passed exact run `47678841310` through unit tests, debug APK assembly, apksigner, zipalign, package/SDK/privacy metadata and artifact upload. It replaced the flat case with a shared Canvas/Compose renderer used in Watch and Customize and added exact physical 240×286 geometry tests. Batch 4 adds limited case highlights and attachment bridges while retaining black-metal and matte-black strap treatment. Exact workflow pending. No physical visual inspection.

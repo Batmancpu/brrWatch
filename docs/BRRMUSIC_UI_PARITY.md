@@ -39,3 +39,8 @@ Actions run `47678029934` compiled production code, then reported 97/98 tests pa
 ### Batch 4 — black-metal surface details
 
 Updated `WatchFacePreview.kt:PremiumWatchRenderer` with low-contrast case rim reflections and short strap attachment bridges, using the existing shared render path. The details are original Compose drawing and do not add image assets or a dependency. Geometry and application-level rendering share the same profile; visual resource/performance review remains pending. Batch 3 CI run 47678841310 passed; Batch 4 CI not yet known.
+
+
+### Batch 5 — wallpaper studio hierarchy
+
+`CompanionActivity.kt:WallpaperTab` now presents shared `WatchFacePreview` first, then phone-local design selection/photo import, then crop and exact-target PNG export, followed by read-only display details and explicit unavailable upload status. `WatchFacePreview.kt` now gives the empty screen an explicit local preview label. Existing gallery, URI handling, crop math, decoder and export path are reused; no new watch commands/permissions. Automated CI pending at this entry; physical photo picker, export and UI inspection not performed.
