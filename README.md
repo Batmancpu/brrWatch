@@ -6,7 +6,7 @@ An owner-controlled Android companion for the T700 Pro Max, developed independen
 
 ## Current release
 
-The previous verified release is [T700 Companion v0.4.7](https://github.com/Batmancpu/brrWatch/releases/tag/v0.4.7), versionCode 12. Check [GitHub Releases](https://github.com/Batmancpu/brrWatch/releases/latest) for the current verified update. Package `io.github.batmancpu.watchcompanion` is unchanged. It is signed with the owner's permanent release key and distributed as a direct APK for Obtainium. See [release process](docs/RELEASE_PROCESS.md).
+The latest verified release is [T700 Companion v0.4.8](https://github.com/Batmancpu/brrWatch/releases/tag/v0.4.8), versionCode 13. Check [GitHub Releases](https://github.com/Batmancpu/brrWatch/releases/latest) for the current verified update. Package `io.github.batmancpu.watchcompanion` is unchanged. It is signed with the owner's permanent release key and distributed as a direct APK for Obtainium. See [release process](docs/RELEASE_PROCESS.md).
 
 ## Brand assets
 
