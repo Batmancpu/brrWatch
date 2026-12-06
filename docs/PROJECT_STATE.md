@@ -1,3 +1,7 @@
+## 2026-12-06 — Zenith batch 6: anchored wallpaper crop
+
+Batch 5 UI layout commit `6f07b1ba3249890d1d0a13f226e5597603bbac42` passed exact run `47679452401` (unit task, debug assembly, signature/alignment, package/SDK/privacy checks, artifact upload and cleanup). Batch 6 adds a pure `FaceLab.transformCrop` operation that anchors pinch zoom on the gesture centroid, applies pan in image coordinates and clamps the normalized crop. Watch preview now uses that function; the existing crop and PNG renderer still share one `cropRect`. Tests cover anchor invariance and pan/bounds. Exact CI pending; no photo selection/export or hardware operation by this agent.
+
 ## 2026-12-06 — Zenith batch 5: wallpaper studio hierarchy
 
 Batch 4 case material refinement passed exact Android run 47679142638 (source `8d9303f38dcd028c89a4987d20bdc4f74031cee5`); unit-test task, debug assemble, APK signature/alignment/metadata/privacy checks, artifact upload and cleanup all succeeded. Batch 5 now places the reusable watch preview first, separates the local wallpaper gallery/import controls from crop/export, shows the selected image dimensions and exact target size, and keeps physical upload unavailable. The existing crop transform and exact-size PNG exporter are unchanged. Exact CI run pending. No phone photo import, export or physical watch interaction was performed by this agent.

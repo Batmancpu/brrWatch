@@ -62,6 +62,41 @@ object FaceLab {
             (height - h) * (1f - crop.y.coerceIn(-1f, 1f)) / 2f, w, h)
     }
 
+    /**
+     * Applies a pinch around the gesture centroid, then applies the gesture pan.
+     * The image point beneath the centroid stays fixed during scale changes.
+     */
+    fun transformCrop(
+        sourceW: Int,
+        sourceH: Int,
+        viewportW: Float,
+        viewportH: Float,
+        crop: FaceCrop,
+        centroidX: Float,
+        centroidY: Float,
+        panX: Float,
+        panY: Float,
+        zoomChange: Float
+    ): FaceCrop {
+        require(sourceW > 0 && sourceH > 0 && viewportW > 0f && viewportH > 0f)
+        val oldZoom = crop.zoom.coerceIn(1f, 5f)
+        val nextZoom = (oldZoom * zoomChange).coerceIn(1f, 5f)
+        val factor = nextZoom / oldZoom
+        val oldRect = cropRect(sourceW, sourceH, viewportW, viewportH, crop.copy(zoom = oldZoom))
+        val nextSize = cropRect(sourceW, sourceH, viewportW, viewportH, crop.copy(zoom = nextZoom))
+        val nextLeft = centroidX + (oldRect.left - centroidX) * factor + panX
+        val nextTop = centroidY + (oldRect.top - centroidY) * factor + panY
+        val x = centeredOffset(nextLeft, nextSize.width, viewportW, crop.x)
+        val y = centeredOffset(nextTop, nextSize.height, viewportH, crop.y)
+        return FaceCrop(nextZoom, x, y)
+    }
+
+    private fun centeredOffset(origin: Float, scaledLength: Float, viewport: Float, fallback: Float): Float {
+        val halfOverflow = (viewport - scaledLength) / 2f
+        if (kotlin.math.abs(halfOverflow) < 0.0001f) return fallback.coerceIn(-1f, 1f)
+        return (1f - origin / halfOverflow).coerceIn(-1f, 1f)
+    }
+
     fun draw(canvas: Canvas, bitmap: Bitmap, width: Float, height: Float, crop: FaceCrop) {
         val r = cropRect(bitmap.width, bitmap.height, width, height, crop)
         canvas.drawColor(android.graphics.Color.BLACK)

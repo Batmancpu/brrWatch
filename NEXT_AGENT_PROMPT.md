@@ -1,3 +1,7 @@
+## 2026-12-06 — Batch 6 anchored crop gestures in progress
+
+Batch 5 source `6f07b1ba3249890d1d0a13f226e5597603bbac42` passed exact Android Actions run `47679452401`: tests, debug assemble, signature/alignment/package/privacy assertions and artifact upload completed successfully. Batch 6 changes crop gesture math so pinch scaling is anchored under the gesture centroid, while pan follows the finger and stays clamped. The same `FaceLab.cropRect` remains the single preview/export geometry. Unit tests cover anchor preservation, pan direction/bounds and existing 240×286 export profile. Exact CI for Batch 6 pending. Phone-only; no watch action.
+
 ## 2026-12-06 — Batch 5 wallpaper studio layout in progress
 
 Batch 4 source `8d9303f38dcd028c89a4987d20bdc4f74031cee5` passed exact Android Actions run `47679142638`, including test, assembly, signature/alignment/package/privacy checks and artifact upload; all cleanup completed. Batch 5 rearranges the existing wallpaper editor around the shared watch preview, separates local gallery, photo import, crop/export and read-only display details, and keeps upload explicitly unavailable. It changes only phone UI. Crop and PNG implementation remain unchanged. CI pending; no photo picker/device validation claimed.

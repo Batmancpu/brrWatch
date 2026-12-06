@@ -44,3 +44,8 @@ Updated `WatchFacePreview.kt:PremiumWatchRenderer` with low-contrast case rim re
 ### Batch 5 — wallpaper studio hierarchy
 
 `CompanionActivity.kt:WallpaperTab` now presents shared `WatchFacePreview` first, then phone-local design selection/photo import, then crop and exact-target PNG export, followed by read-only display details and explicit unavailable upload status. `WatchFacePreview.kt` now gives the empty screen an explicit local preview label. Existing gallery, URI handling, crop math, decoder and export path are reused; no new watch commands/permissions. Automated CI pending at this entry; physical photo picker, export and UI inspection not performed.
+
+
+### Batch 6 — wallpaper gesture/export geometry
+
+`FaceLab.transformCrop` now keeps the source point beneath the gesture centroid fixed during pinch, combines pan with the same crop coordinate system, and clamps zoom to 1–5 and offsets to -1..1. `WatchFacePreview` delegates gesture updates to this pure function. Existing `cropRect` remains shared by preview and exact-size PNG export, with no upload path. New tests assert anchor preservation, pan direction and bounds; CI pending. Actual photo picker/PNG file output still requires device-side verification.

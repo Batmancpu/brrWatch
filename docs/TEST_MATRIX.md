@@ -1,5 +1,19 @@
 # Test matrix — updated 2026-12-06
 ## Current Zenith execution checkpoint
+Batch 5 source `6f07b1ba3249890d1d0a13f226e5597603bbac42` passed Android run `47679452401` through unit tests, assemble, APK signature/alignment, metadata/privacy checks and artifact upload. Batch 6 adds pure centroid-anchored gesture math and focused unit tests while preserving the shared preview/export transform; its exact workflow is pending. No user photo import or real PNG inspection has been performed.
+
+| Area | Automated | Visual/device evidence |
+|---|---|---|
+| Wallpaper layout and shared watch preview | Batch 5 run 47679452401 passed | Photo picker/render screenshot pending |
+| Crop geometry and exact target profile | Batch 6 tests added; run pending | Need phone-side image/crop/export validation |
+| Gesture anchor invariance | New unit test in FaceCropTest | Touch behavior needs device/emulator interaction |
+| Export behavior | Existing crop renderer and exact-size PNG path retained | Verify produced file decodes as 240×286 |
+| Other implemented batches | Preset and watch geometry/material runs 47678268713, 47678841310, 47679142638 passed | Physical appearance not verified |
+| Health, navigation, Settings | Partial/not complete | Pending |
+| Hardware changes | None in visual batches | No watch operations by agent |
+
+# Test matrix — updated 2026-12-06
+## Current Zenith execution checkpoint
 Batch 4 material renderer source `8d9303f38dcd028c89a4987d20bdc4f74031cee5` passed run `47679142638`: tests, debug assembly, APK signature/alignment, package/SDK/privacy checks and artifact upload succeeded. Batch 5 reworks only wallpaper screen hierarchy while retaining existing crop and exact-target PNG implementation; its exact CI is pending. No real photo picker or export was executed by this agent.
 
 | Area | Automated | Visual/device evidence |

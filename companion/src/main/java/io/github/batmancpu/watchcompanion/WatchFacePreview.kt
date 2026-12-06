@@ -186,15 +186,19 @@ internal fun WatchFacePreview(bitmap: Bitmap?, crop: FaceCrop, width: Int, heigh
             if (bitmap != null) {
                 Canvas(Modifier.matchParentSize()
                     .pointerInput(bitmap) {
-                        detectTransformGestures { _, pan, zoom, _ ->
-                            val old = latestCrop
-                            val nextZoom = (old.zoom * zoom).coerceIn(1f, 5f)
-                            val rect = FaceLab.cropRect(bitmap.width, bitmap.height, size.width.toFloat(), size.height.toFloat(), old.copy(zoom = nextZoom))
-                            val dx = ((rect.width - size.width) / 2f).coerceAtLeast(1f)
-                            val dy = ((rect.height - size.height) / 2f).coerceAtLeast(1f)
-                            latestUpdate(FaceCrop(nextZoom,
-                                (old.x + pan.x / dx).coerceIn(-1f, 1f),
-                                (old.y + pan.y / dy).coerceIn(-1f, 1f)))
+                        detectTransformGestures { centroid, pan, zoom, _ ->
+                            latestUpdate(FaceLab.transformCrop(
+                                sourceW = bitmap.width,
+                                sourceH = bitmap.height,
+                                viewportW = size.width.toFloat(),
+                                viewportH = size.height.toFloat(),
+                                crop = latestCrop,
+                                centroidX = centroid.x,
+                                centroidY = centroid.y,
+                                panX = pan.x,
+                                panY = pan.y,
+                                zoomChange = zoom
+                            ))
                         }
                     }) {
                     drawIntoCanvas { FaceLab.draw(it.nativeCanvas, bitmap, size.width, size.height, crop) }

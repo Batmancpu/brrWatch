@@ -455,3 +455,10 @@ Run `47678029934` for source `7c6e33c863790c0c1eddfa831a1eb855f462e836` failed i
 **Batch 4 CI:** commit `8d9303f38dcd028c89a4987d20bdc4f74031cee5`; exact Android run `47679142638` completed SUCCESS. `:companion:testDebugUnitTest`, `:companion:assembleDebug`, apksigner, zipalign, package/SDK/label, forbidden-permission checks, and APK artifact upload all passed. No physical visual check.
 
 **Batch 5 changes:** wallpaper page is organized around the shared preview, then original designs/photo import, then crop/export and read-only display information. Empty preview is explicitly labeled as local. Display target/source sizes are shown. Physical transfer remains unavailable. Crop logic, image decoder, SAF selection, PNG generation and output dimensions are unchanged. No new permissions or BLE/client callbacks. CI pending. No physical or photo/file-picker action.
+
+
+## 2026-12-06 — Batch 5 verification and Batch 6 crop transform
+
+**Batch 5 CI:** commit `6f07b1ba3249890d1d0a13f226e5597603bbac42`; exact run `47679452401` SUCCESS. Gradle unit tests/debug assembly, signature/alignment/package metadata, privacy assertions, version extraction and APK upload all passed. No phone image picker or actual PNG export tested.
+
+**Batch 6:** Crop pinch now derives a new rectangle from the gesture centroid, scales the vector from centroid to old origin by the zoom factor, applies finger pan, then solves/clamps normalized offsets. Both preview and PNG continue to call shared `FaceLab.cropRect`. Added pure tests for point-under-centroid invariance, pan direction, offset/zoom bounds, retaining existing physical 240×286 tests. Exact CI pending. No phone photo/export or watch hardware interaction.
