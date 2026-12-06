@@ -15,6 +15,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.compose.BackHandler
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -23,6 +24,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.json.JSONArray
@@ -625,6 +627,7 @@ class CompanionActivity : ComponentActivity() {
             }
             "about" -> {
                 Section("brrWatch · v$appVersion") {
+                    Image(painter = painterResource(R.drawable.t700_brand_color), contentDescription = "brrWatch icon", modifier = Modifier.size(88.dp))
                     Text("T700 Pro Max companion")
                     Text("Android-only interface. No firmware update, face upload or new watch commands.")
                     Text("Local data and offline operation.", style = MaterialTheme.typography.bodySmall)

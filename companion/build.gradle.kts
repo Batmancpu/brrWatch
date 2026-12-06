@@ -10,9 +10,9 @@ android {
         applicationId = "io.github.batmancpu.watchcompanion"
         minSdk = 26
         targetSdk = 35
-        // v0.4.7: release-only lint formatting repair; version unchanged until publication.
-        versionCode = 12
-        versionName = "0.4.7"
+        // v0.4.8: owner-approved Android brand identity.
+        versionCode = 13
+        versionName = "0.4.8"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

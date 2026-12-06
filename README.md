@@ -1,10 +1,16 @@
-# T700 Companion
+<p align="center"><img src="docs/brand/icon-color.webp" alt="brrWatch icon" width="144"></p>
+
+# brrWatch — T700 Companion
 
 An owner-controlled Android companion for the T700 Pro Max, developed independently from the supplied HiWatch Pro reference. The app is offline-first, filters Bluetooth discovery to the verified watch identity, and does not control audio routes or interact with earbuds.
 
 ## Current release
 
-The latest published release is [T700 Companion v0.4.2](https://github.com/Batmancpu/brrWatch/releases/tag/v0.4.2), package `io.github.batmancpu.watchcompanion`, versionCode 7. It is signed with the owner's permanent release key and distributed as a direct APK for Obtainium. See [release process](docs/RELEASE_PROCESS.md).
+The previous verified release is [T700 Companion v0.4.7](https://github.com/Batmancpu/brrWatch/releases/tag/v0.4.7), versionCode 12. Check [GitHub Releases](https://github.com/Batmancpu/brrWatch/releases/latest) for the current verified update. Package `io.github.batmancpu.watchcompanion` is unchanged. It is signed with the owner's permanent release key and distributed as a direct APK for Obtainium. See [release process](docs/RELEASE_PROCESS.md).
+
+## Brand assets
+
+The same approved color artwork is used in light and dark mode. [Transparent artwork and scalable monochrome variants](docs/brand/README.md) are available for reuse.
 
 ## Current capabilities
 
