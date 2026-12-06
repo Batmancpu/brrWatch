@@ -1,3 +1,7 @@
+## 2026-12-06 — Zenith master UI implementation handoff
+
+Owner directs a new Work chat to execute the full standalone plan in [docs/ZENITH_MASTER_IMPLEMENTATION.md](docs/ZENITH_MASTER_IMPLEMENTATION.md), including exact sanitized appearance preset, 16 sequential implementation batches, CI repairs and one consolidated signed Obtainium release. This documentation-only checkpoint contains no implementation changes. Start from live main, audit both repositories, preserve watch safety and use Actions when local Gradle is unavailable. Do not report completion until the release is verified. Previous scratch-only ring prototype was not committed or validated.
+
 # Session log
 
 Append a new dated section at the end of every work session. Do not replace earlier entries. Record facts, not intended work.
