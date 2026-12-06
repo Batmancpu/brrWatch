@@ -434,3 +434,10 @@ Exact release source and tag: 9c3d37bbef243d601094f7e976217881bcc3e151. Debug wo
 ## 2026-12-06 — Batch 2 color assertion repair
 
 Run `47678029934` for source `7c6e33c863790c0c1eddfa831a1eb855f462e836` failed in `:companion:testDebugUnitTest` after `:companion:compileDebugKotlin` succeeded. All but one of 98 unit tests passed. The failing assertion at `ZenithAppearanceTest.kt:40` converted Compose's packed 64-bit color value to Int as though it were Android ARGB. The repair compares exact Compose Color values, preserving behavior and avoiding an Android conversion dependency in JVM tests. Repair workflow pending. No production runtime code implicated; no hardware operation performed.
+
+
+## 2026-12-06 — Batch 2 verification and Batch 3 renderer
+
+**Batch 2 CI:** initial Actions run `47678029934` failed after production compilation at one newly written JUnit assertion. Root cause: the test treated Compose Color's packed representation as ARGB. The follow-up source commit `1099fbf1069f8af98d43803da7b0f09fb3df811d` passed run `47678268713`. The exact job completed SUCCESS: `:companion:testDebugUnitTest`, `:companion:assembleDebug`, APK signing verification, zipalign, package/SDK/label and forbidden-permission assertions, version-name extraction, artifact upload. Debug artifact ID 15999916142; archive SHA-256 e2d24434494d8fc8fba56a2a783efcea4d9ea52b3b43c60f8251dc764e68e974 (artifact ZIP digest, not APK digest).
+
+**Batch 3:** Added shared `PremiumWatchRenderer` (presentation-only) and exact display geometry utility in `WatchFacePreview.kt`; dashboard and wallpaper preview now share it. New tests cover default 240×286 ratio, proportional scaling and alternate profile. Existing crop interaction and local PNG export are retained. This source workflow is pending. No physical watch/device UI action or visual screenshot check.

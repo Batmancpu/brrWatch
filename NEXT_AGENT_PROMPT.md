@@ -1,6 +1,8 @@
-## 2026-12-06 — Batch 2 test repair in progress
+## 2026-12-06 — Batch 3 watch renderer in progress
 
-Batch 2 commit `7c6e33c863790c0c1eddfa831a1eb855f462e836` compiled, but exact Actions run `47678029934` failed: 97/98 unit tests passed; `ZenithAppearanceTest.healthAndConnectionColorsRemainIndependentOfAccent` failed because the test converted Compose's packed color representation to an ARGB int incorrectly. Production code compiled successfully. Repair compares Compose Color values directly; no production logic was implicated. This repair's CI is pending. Poll the exact push run to terminal and inspect results. Do not proceed to Batch 3 until green.
+Batch 2's repair commit `1099fbf1069f8af98d43803da7b0f09fb3df811d` passed exact Android Actions run `47678268713`: `:companion:testDebugUnitTest`, `:companion:assembleDebug`, signature, zipalign, package/SDK, privacy assertions and artifact upload all succeeded. The initial run `47678029934` failed only the color-unit assertion and is documented with the fix.
+
+Batch 3 adds one independently authored `PremiumWatchRenderer` in `WatchFacePreview.kt`, used by the dashboard and Customize. Screen uses supplied width/height with exact 240×286 default; case, straps, crown and highlights scale proportionally. Photo crop transforms/export remain phone-local and untouched. Unit tests cover the verified ratio, scaling and another reported profile. No BLE callbacks, hardware operations, permissions or export protocol change. Exact Actions workflow for this commit is pending; poll to terminal and repair before Batch 4. No physical renderer check is claimed.
 
 ## 2026-12-06 — Zenith master UI implementation handoff
 

@@ -467,7 +467,7 @@ class CompanionActivity : ComponentActivity() {
         val connected = watch.connection == "Connected"
         Section("My watch · T700 Pro Max") {
             Box(Modifier.fillMaxWidth(), contentAlignment = androidx.compose.ui.Alignment.Center) {
-                WatchDeviceFrame(FaceLab.PREVIEW_WIDTH, FaceLab.PREVIEW_HEIGHT, Modifier.widthIn(max = 190.dp)) {
+                PremiumWatchRenderer(FaceLab.PREVIEW_WIDTH, FaceLab.PREVIEW_HEIGHT, Modifier.widthIn(max = 190.dp)) {
                     Box(Modifier.matchParentSize(), contentAlignment = androidx.compose.ui.Alignment.Center) {
                         Text("T700\nPro Max", color = androidx.compose.ui.graphics.Color(0xFFDCE8FF),
                             style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold,

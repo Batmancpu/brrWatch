@@ -3,7 +3,6 @@ package io.github.batmancpu.watchcompanion
 import android.graphics.Bitmap
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -12,6 +11,10 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
@@ -19,56 +22,144 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 
-// Approximate, local illustration of the documented T700 Pro Max shape.
-// No connection, watch-side drawing or transfer capability.
+/**
+ * One cached, phone-only physical-watch illustration used on Watch and Customize.
+ * The view decorates the exact device display ratio; it never receives BLE state.
+ */
+internal object PremiumWatchGeometry {
+    const val DISPLAY_WIDTH_PX = 240
+    const val DISPLAY_HEIGHT_PX = 286
+
+    fun displayHeightForWidth(widthDp: Float, pixelWidth: Int = DISPLAY_WIDTH_PX,
+                              pixelHeight: Int = DISPLAY_HEIGHT_PX): Float =
+        widthDp * pixelHeight.coerceAtLeast(1) / pixelWidth.coerceAtLeast(1)
+}
+
 @Composable
-internal fun WatchDeviceFrame(
+internal fun PremiumWatchRenderer(
     width: Int,
     height: Int,
     modifier: Modifier = Modifier,
-    content: @Composable BoxScope.() -> Unit
+    screenContent: @Composable BoxScope.() -> Unit
 ) {
-    val body = RoundedCornerShape(38.dp)
-    val screen = RoundedCornerShape(28.dp)
-    val strap = RoundedCornerShape(10.dp)
-    val strapBrush = Brush.horizontalGradient(listOf(
-        Color(0xFF14171C), Color(0xFF353A43), Color(0xFF20242C), Color(0xFF14171C)
-    ))
-    BoxWithConstraints(modifier.widthIn(max = 236.dp).fillMaxWidth()) {
-        val caseWidth = (maxWidth - 18.dp).coerceAtLeast(64.dp)
-        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(Modifier.width(caseWidth * .44f).height(32.dp).background(strapBrush, strap)
-                .border(1.dp, Color(0xFF414650), strap))
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
-                Spacer(Modifier.width(9.dp))
-                Box(Modifier.width(caseWidth).background(
-                    Brush.linearGradient(listOf(Color(0xFF7D828A), Color(0xFF282C33),
-                        Color(0xFF101218), Color(0xFF575F6B))), body
-                ).border(1.dp, Color(0xFF6C737F), body).padding(5.dp)) {
-                    Box(Modifier.fillMaxWidth().background(Color(0xFF07090D), RoundedCornerShape(33.dp)).padding(7.dp)) {
-                        Box(Modifier.fillMaxWidth().aspectRatio(width.coerceAtLeast(1).toFloat() / height.coerceAtLeast(1))
-                            .clip(screen).background(
-                                Brush.linearGradient(listOf(Color(0xFF1A2B44), Color(0xFF0D1420)))
-                            ), content = content)
+    val caseBrush = remember {
+        Brush.linearGradient(listOf(
+            Color(0xFF36383D), Color(0xFF17191C), Color(0xFF08090B),
+            Color(0xFF222429), Color(0xFF101114)
+        ))
+    }
+    val bezelBrush = remember {
+        Brush.linearGradient(listOf(Color(0xFF08090B), Color(0xFF1D1F23), Color(0xFF050607)))
+    }
+    val displayRatio = width.coerceAtLeast(1).toFloat() / height.coerceAtLeast(1)
+    BoxWithConstraints(modifier.widthIn(max = 236.dp).fillMaxWidth(), contentAlignment = Alignment.Center) {
+        val caseWidth = ((maxWidth - 16.dp).coerceAtLeast(64.dp)).coerceAtMost(220.dp)
+        val caseHeight = caseWidth * (260f / 220f)
+        val displayWidth = caseWidth * (192f / 220f)
+        val displayHeight = (displayWidth.value / displayRatio).dp
+        val displayCorner = (displayWidth.value * 0.185f).dp
+        val strapWidth = caseWidth * (136f / 220f)
+        val strapHeight = caseWidth * (0.28f)
+        val bodyShape = RoundedCornerShape(caseWidth * (52f / 220f))
+        Column(
+            Modifier.width(caseWidth + 16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy((-2).dp)
+        ) {
+            WatchStrapSegment(strapWidth, strapHeight)
+            Row(
+                Modifier.fillMaxWidth().height(caseHeight),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center
+            ) {
+                Box(
+                    Modifier.width(caseWidth).height(caseHeight)
+                        .shadow(16.dp, bodyShape, clip = false)
+                ) {
+                    Canvas(Modifier.matchParentSize()) {
+                        val radius = size.width * (52f / 220f)
+                        drawRoundRect(caseBrush, cornerRadius = CornerRadius(radius))
+                        // Narrow, low-contrast edge reflections suggest polished black
+                        // metal without the broad silver rim of a generic chrome frame.
+                        drawRoundRect(
+                            Brush.verticalGradient(listOf(Color.White.copy(alpha = .22f), Color.Transparent, Color.Black.copy(alpha = .4f))),
+                            topLeft = Offset(0f, 0f),
+                            size = Size(size.width, size.height),
+                            cornerRadius = CornerRadius(radius)
+                        )
+                        val inset = size.width * (5f / 220f)
+                        drawRoundRect(
+                            bezelBrush,
+                            topLeft = Offset(inset, inset),
+                            size = Size(size.width - inset * 2f, size.height - inset * 2f),
+                            cornerRadius = CornerRadius((radius - inset).coerceAtLeast(0f))
+                        )
+                    }
+                    Box(
+                        Modifier.width(displayWidth).height(displayHeight).align(Alignment.Center)
+                            .clip(RoundedCornerShape(displayCorner))
+                            .background(Brush.linearGradient(listOf(Color(0xFF11141A), Color(0xFF050608))))
+                    ) {
+                        screenContent()
                     }
                 }
-                Box(Modifier.width(9.dp).height(30.dp).background(
-                    Brush.verticalGradient(listOf(Color(0xFF9297A1), Color(0xFF3D444F), Color(0xFF676F7A))),
-                    RoundedCornerShape(4.dp)
-                ))
+                WatchCrown(caseWidth, caseHeight)
             }
-            Box(Modifier.width(caseWidth * .44f).height(32.dp).background(strapBrush, strap)
-                .border(1.dp, Color(0xFF414650), strap))
+            WatchStrapSegment(strapWidth, strapHeight * 1.06f)
         }
     }
 }
 
 @Composable
+private fun WatchStrapSegment(width: androidx.compose.ui.unit.Dp, height: androidx.compose.ui.unit.Dp) {
+    val strapBrush = remember {
+        Brush.horizontalGradient(listOf(Color(0xFF090A0C), Color(0xFF202227), Color(0xFF111316), Color(0xFF08090A)))
+    }
+    Canvas(Modifier.width(width).height(height)) {
+        val radius = 9.dp.toPx()
+        drawRoundRect(strapBrush, cornerRadius = CornerRadius(radius))
+        val inset = 2.dp.toPx()
+        drawRoundRect(Color.Black.copy(alpha = .42f), topLeft = Offset(inset, inset),
+            size = Size(size.width - inset * 2f, size.height - inset * 2f),
+            cornerRadius = CornerRadius((radius - inset).coerceAtLeast(0f)))
+        val groove = size.width * .16f
+        drawLine(Color.White.copy(alpha = .055f), Offset(groove, radius), Offset(groove, size.height - radius), 1.dp.toPx())
+        drawLine(Color.Black.copy(alpha = .50f), Offset(size.width - groove, radius), Offset(size.width - groove, size.height - radius), 1.dp.toPx())
+        val step = 9.dp.toPx()
+        var y = step
+        while (y < size.height - step) {
+            drawLine(Color.White.copy(alpha = .035f), Offset(size.width * .27f, y), Offset(size.width * .73f, y), .7.dp.toPx())
+            y += step
+        }
+    }
+}
+
+@Composable
+private fun WatchCrown(caseWidth: androidx.compose.ui.unit.Dp, caseHeight: androidx.compose.ui.unit.Dp) {
+    val crownHeight = caseHeight * .16f
+    val crownWidth = caseWidth * (16f / 220f)
+    Canvas(Modifier.width(crownWidth).height(crownHeight)) {
+        val left = size.width * .06f
+        val buttonHeight = size.height * .75f
+        val top = (size.height - buttonHeight) / 2f
+        drawRoundRect(
+            Brush.horizontalGradient(listOf(Color(0xFF090A0C), Color(0xFF3A3C41), Color(0xFF111215))),
+            topLeft = Offset(left, top),
+            size = Size(size.width - left, buttonHeight),
+            cornerRadius = CornerRadius(5.dp.toPx())
+        )
+        for (i in 0..3) {
+            val x = left + size.width * (.22f + i * .15f)
+            drawLine(Color.White.copy(alpha = .10f), Offset(x, top + buttonHeight * .16f), Offset(x, top + buttonHeight * .84f), size.width * .045f)
+        }
+    }
+}
+@Composable
 internal fun WatchFacePreview(bitmap: Bitmap?, crop: FaceCrop, width: Int, height: Int, onCrop: (FaceCrop) -> Unit) {
     val latestCrop by rememberUpdatedState(crop)
     val latestUpdate by rememberUpdatedState(onCrop)
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-        WatchDeviceFrame(width, height) {
+        PremiumWatchRenderer(width, height) {
             Canvas(Modifier.matchParentSize()
                 .pointerInput(bitmap) {
                 if (bitmap != null) detectTransformGestures { _, pan, zoom, _ ->

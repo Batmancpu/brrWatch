@@ -1,3 +1,18 @@
+# Test matrix — updated 2026-12-06
+## Current Zenith execution checkpoint
+Batch 2 appearance foundation: source `7c6e33c863790c0c1eddfa831a1eb855f462e836` failed run `47678029934` only at a new color assertion; repair `1099fbf1069f8af98d43803da7b0f09fb3df811d` passed exact run `47678268713`. Unit test task, debug APK assembly, apksigner verification, zipalign, package/SDK metadata, forbidden permission checks, version extraction, and artifact upload succeeded. Artifact ID `15999916142` (ZIP SHA-256 `e2d24434494d8fc8fba56a2a783efcea4d9ea52b3b43c60f8251dc764e68e974`, not the APK digest). Batch 3 watch renderer geometry tests and CI are pending. No emulator screenshot or physical watch UI validation was performed.
+
+## Master visual implementation checklist
+| Area | Automated | Visual/device evidence |
+|---|---|---|
+| Approved appearance preset schema/runtime | Unit tests pass in 47678268713 | Visual parity pending |
+| Shared watch renderer geometry | Tests added in Batch 3 | Batch 3 CI and visual check pending |
+| Wallpaper transform/export | Existing tests retained | Phone photo picker interaction/export check pending |
+| Activity rings/animation/data mapping | Not yet implemented | Pending |
+| Glass surfaces/navigation/controls | Partial baseline; exact preset foundation now present | Visual and interaction comparison pending |
+| Settings/search/persistence | Partial baseline | Accessibility/responsive visual review pending |
+| Protected BLE operations | Existing codec/policy tests retained | No hardware actions by this visual session |
+
 # Test matrix — 2026-12-05
 ## Current checkpoint
 Latest signed release is v0.4.5/code 10 from source `c11c9a647c59487bf78900e374e5d432836b28bb`. Android run `47488588748` and signed release run `47488588873` passed; the release CI executed 76 annotated JUnit methods plus lint/build and signing, alignment, package/version, permission, and checksum checks. The direct APK is 6,568,246 bytes with SHA-256 `39e18650bca72987743cc98e5a0dd258736da718ccb8bd143e8f10af914f66e6`; certificate SHA-256 remains `d0a899f5b7e0cc246f1fdb50112b1e1e2e34a28ac5a032b68323e555b25e1153`. Release: https://github.com/Batmancpu/brrWatch/releases/tag/v0.4.5. Debug artifact `T700-Companion-v0.4.5-debug-APK` matches module version. DND, daily-summary, alarm-list and raise-to-wake target responses/values remain unverified.

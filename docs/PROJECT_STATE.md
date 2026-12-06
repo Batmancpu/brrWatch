@@ -1,3 +1,9 @@
+## 2026-12-06 — Zenith batch 3: shared watch renderer
+
+Batch 2 appearance system is verified: first run 47678029934 failed a single new test assertion caused by treating Compose Color's packed bits as ARGB; repair run 47678268713 passed `:companion:testDebugUnitTest`, `:companion:assembleDebug`, APK signature, alignment, SDK/package metadata, privacy checks and artifact upload. Repair source commit: 1099fbf1069f8af98d43803da7b0f09fb3df811d.
+
+Batch 3 replaces the simple silver-gradient watch frame with a shared locally drawn black-metal renderer used in Watch and Customize. It uses the physical 240×286 profile and scales the screen to the selected reported dimensions; straps/case/crown are presentation-only. Existing phone-only wallpaper import, pan/zoom and crop/export path remain unchanged; no upload was enabled. Geometry tests added. Exact batch 3 debug Actions pending. No physical device or renderer acceptance. Continue only after CI passes.
+
 ## 2026-12-06 — Batch 2 CI repair
 
 Exact debug run `47678029934` for `7c6e33c863790c0c1eddfa831a1eb855f462e836` failed at `:companion:testDebugUnitTest` after Kotlin compilation succeeded; 97/98 tests passed. One newly added test converted Compose's packed color value as if it were ARGB. Root cause was an invalid test assertion, not application code. This repair changes the assertion to compare Compose Color values directly. Exact rerun workflow pending; if it passes, continue Batch 3. No app behavior or safety boundary changed.
