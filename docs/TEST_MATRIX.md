@@ -148,4 +148,4 @@ Added minimum touch-target contract test. Existing unit tests plus app workflow 
 
 ### Batch 11 dock gesture
 
-`DockGesturePolicyTest` covers negative/overflow drag coordinates, intermediate position, nearest valid destination, ties, single-tab and empty-count handling. UI keeps tab selection semantics and delays navigation until gesture release; cancellation does not invoke selection. CI pending. No device gesture capture.
+`DockGesturePolicyTest` covers negative/overflow drag coordinates, intermediate position, nearest valid destination, ties, single-tab and empty-count handling. UI keeps tab selection semantics and delays navigation until gesture release; cancellation does not invoke selection. Run `47754761146` failed compilation due missing pointer gesture/unit imports and a duplicate data class; repair is pending. No device gesture capture.

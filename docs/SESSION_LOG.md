@@ -488,7 +488,7 @@ Applied preset-connected material controls across action buttons, panels, switch
 
 ## 2026-12-07 — Batch 11 floating navigation dock
 
-`GlassTabBar` retains four accessible selectable tabs and adds row-wide horizontal drag selection. Pill follows the finger without navigating until release; release snaps to the nearest bounded item, cancel settles back, and taps/rapid changes retain spring motion. Preset geometry and indicator parameters are applied. The dock samples only the app-owned local drawing layer; no BLE operation is called by selection. `DockGesturePolicyTest` covers bounds, nearest-index snap and degenerate cases. CI pending; no emulator or physical gesture/lens comparison.
+`GlassTabBar` retains four accessible selectable tabs and adds row-wide horizontal drag selection. Pill follows the finger without navigating until release; release snaps to the nearest bounded item, cancel settles back, and taps/rapid changes retain spring motion. Preset geometry and indicator parameters are applied. The dock samples only the app-owned local drawing layer; no BLE operation is called by selection. `DockGesturePolicyTest` covers bounds, nearest-index snap and degenerate cases. Run `47754761146` failed at Kotlin compilation. The first errors were missing gesture/consume/roundToPx imports and a duplicate settings-entry declaration; all downstream settings errors stemmed from the duplicate. A repair commit follows. No emulator or physical gesture/lens comparison.
 
 ### Workflow ledger
 

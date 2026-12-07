@@ -34,6 +34,9 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.consume
+import androidx.compose.ui.unit.roundToPx
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -191,7 +194,7 @@ internal fun GlassTabBar(items: List<String>, selectedIndex: Int, backdrop: Phon
                     ), shape))
             }
             val gestureModifier = Modifier.pointerInput(items.size, tabWidthPx) {
-                androidx.compose.foundation.gestures.detectDragGestures(
+                detectDragGestures(
                     onDragStart = { position ->
                         dragging = true
                         dragPosition = DockGesturePolicy.indexAt(position.x, tabWidthPx, items.size)
@@ -233,7 +236,6 @@ internal fun GlassTabBar(items: List<String>, selectedIndex: Int, backdrop: Phon
     }
 }
 
-internal data class PhoneSettingsEntry
 internal data class PhoneSettingsEntry(val id: String, val title: String, val subtitle: String, val group: String, val keywords: String) {
     fun matches(query: String): Boolean = query.trim().split(Regex("\\s+")).all {
         "$title $subtitle $group $keywords".contains(it, ignoreCase = true)
