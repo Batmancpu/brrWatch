@@ -93,4 +93,4 @@ The shared watch renderer remains the dashboard focal point and is labeled as a 
 
 ### Batch 15 — responsive and accessibility regression
 
-Dashboard status reflows its connection/battery/time-sync summaries into two compact rows when available width is below 380dp. Valid battery graphics expose progress range semantics; text value remains visible. Shared glass renderer and other control families unchanged. No brrMusic source copied. Exact Android CI pending; physical and TalkBack screenshot checks unavailable.
+Dashboard status reflows its connection/battery/time-sync summaries into two compact rows when available width is below 380dp. Valid battery graphics expose progress range semantics; text value remains visible. Shared glass renderer and other control families unchanged. No brrMusic source copied. Exact run `47758588063` passed; physical and TalkBack screenshot checks unavailable.

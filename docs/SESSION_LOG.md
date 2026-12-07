@@ -510,6 +510,7 @@ Applied preset-connected material controls across action buttons, panels, switch
 | `34f1e1f71e246b2cd6482d0ed89b9d6ff99320bb` | Android `47755594501` | completed | none | — | success |
 | `8e9a28c8699363dcb3fed45bdbee70be32adbca9` | Android `47756429116` | completed | none | — | success |
 | `8b728e075f672c2a3edc42b7408c85d2f1b0b201` | Android `47757942809` | completed | none | — | success |
+| `70b843ba49a003b4b140802b4bb9dc872cc49c13` | Android `47758588063` | completed | none | — | success |
 | `182f2969a239f3dfd13563a8c0e380d1c76a6281` | Android `47757208551` | completed | none | — | success |
 
 
@@ -531,4 +532,4 @@ Dashboard focal watch renderer retains its phone-only disclaimer. Added reported
 
 ## 2026-12-07 — Batch 15 full polish/regression (in progress)
 
-Source audit reviewed AndroidManifest.xml, debug/release CI and tools/verify-release.sh. Existing identity io.github.batmancpu.watchcompanion, version 0.4.8/13, certificate pin, backup-confirmation gate, monotonic release code and permission allowlist are intact. ProtocolSafetyTest and WatchConnectionSafetyTest preserve endpoint and target safety. Fixed dashboard status layout to reflow on narrow available width and added semantic range info to the displayed battery bar. No version bump or key access. Device/TalkBack visual review unavailable. Exact Actions pending.
+Source audit reviewed AndroidManifest.xml, debug/release CI and tools/verify-release.sh. Existing identity io.github.batmancpu.watchcompanion, version 0.4.8/13, certificate pin, backup-confirmation gate, monotonic release code and permission allowlist are intact. ProtocolSafetyTest and WatchConnectionSafetyTest preserve endpoint and target safety. Fixed dashboard status layout to reflow on narrow available width and added semantic range info to the displayed battery bar. No version bump or key access. Device/TalkBack visual review unavailable. Exact run `47758588063` passed: tests, debug assemble, package/signature/alignment/privacy checks and artifact upload.
