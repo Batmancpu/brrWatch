@@ -473,4 +473,9 @@ Run `47678029934` for source `7c6e33c863790c0c1eddfa831a1eb855f462e836` failed i
 
 ## 2026-12-07 — Batch 8 activity animation lifecycle
 
-Implemented first-valid-data ring entrance at 100/160/220ms stagger with a 1,300ms settle, short unstaggered retargeting for subsequent readings, saveable per-ring displayed fraction, and reduced-motion snap. Keying by connection/read-attempt session clears previous display state at a fresh read session. No idle loop. Added policy tests. CI pending; no physical animation timing or frame capture claimed.
+Implemented first-valid-data ring entrance at 100/160/220ms stagger with a 1,300ms settle, short unstaggered retargeting for subsequent readings, saveable per-ring displayed fraction, and reduced-motion snap. Keying by connection/read-attempt session clears previous display state at a fresh read session. No idle loop. Added policy tests. Exact Actions run `47751520213` completed SUCCESS: unit tests, debug assemble, signature/alignment, package/privacy checks and artifact upload. No physical animation timing or frame capture claimed.
+
+
+## 2026-12-07 — Batch 9 health experience
+
+Added private phone-only goals for steps, km distance and kcal energy. Goal edits affect ring progress only after explicit Save; blank removes an individual goal. Inputs are validated with exact decimal-to-meter conversion; malformed notation, invalid precision, zero, negative and overflow values are rejected. Added current-connection summary receipt timestamp; it clears on new request/disconnect and is not persisted. Ring progress and values animate together using shared stagger/retarget policy, and foreground loss snaps animations to rest. No new query, permission, or watch write; unsupported measurements remain unavailable and no fake history was added. Unit tests added; workflow pending; no device visual/accessibility acceptance claimed.

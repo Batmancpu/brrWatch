@@ -25,6 +25,7 @@ import java.text.NumberFormat
 import java.util.Locale
 import kotlin.math.cos
 import kotlin.math.sin
+import kotlin.math.roundToLong
 
 internal data class ActivityRingProgress(
     val fraction: Float,
@@ -50,11 +51,59 @@ internal object ActivityRingMath {
 }
 
 @Composable
+internal fun rememberAnimatedActivityValue(
+    target: Long?,
+    sessionKey: String,
+    entranceDelayMs: Int,
+    reduceMotion: Boolean,
+    foreground: Boolean
+): Long? {
+    var displayed by androidx.compose.runtime.saveable.rememberSaveable(sessionKey) {
+        androidx.compose.runtime.mutableStateOf<Long?>(null)
+    }
+    var hasAnimatedValidData by androidx.compose.runtime.saveable.rememberSaveable(sessionKey) {
+        androidx.compose.runtime.mutableStateOf(false)
+    }
+    androidx.compose.runtime.LaunchedEffect(target, reduceMotion, foreground) {
+        if (target == null) {
+            if (!hasAnimatedValidData) displayed = null
+        } else if (!foreground) {
+            displayed = target
+            hasAnimatedValidData = true
+        } else {
+            val plan = ActivityRingAnimationPolicy.plan(
+                hasAnimatedValidData = hasAnimatedValidData,
+                reduceMotion = reduceMotion,
+                entranceDelayMs = entranceDelayMs
+            )
+            val start = displayed ?: 0L
+            hasAnimatedValidData = true
+            if (plan.durationMillis == 0 || start == target) {
+                displayed = target
+            } else {
+                androidx.compose.animation.core.Animatable(0f).animateTo(
+                    targetValue = 1f,
+                    animationSpec = androidx.compose.animation.core.tween(
+                        durationMillis = plan.durationMillis,
+                        delayMillis = plan.delayMillis
+                    )
+                ) {
+                    displayed = (start.toDouble() + (target.toDouble() - start.toDouble()) * value)
+                        .roundToLong()
+                }
+            }
+        }
+    }
+    return displayed
+}
+
+@Composable
 private fun rememberAnimatedRingProgress(
     target: Float?,
     sessionKey: String,
     entranceDelayMs: Int,
-    reduceMotion: Boolean
+    reduceMotion: Boolean,
+    foreground: Boolean
 ): Float {
     var displayed by androidx.compose.runtime.saveable.rememberSaveable(sessionKey) {
         androidx.compose.runtime.mutableFloatStateOf(0f)
@@ -62,9 +111,12 @@ private fun rememberAnimatedRingProgress(
     var hasAnimatedValidData by androidx.compose.runtime.saveable.rememberSaveable(sessionKey) {
         androidx.compose.runtime.mutableStateOf(false)
     }
-    androidx.compose.runtime.LaunchedEffect(target, reduceMotion) {
+    androidx.compose.runtime.LaunchedEffect(target, reduceMotion, foreground) {
         if (target == null) {
             if (!hasAnimatedValidData) displayed = 0f
+        } else if (!foreground) {
+            displayed = target
+            hasAnimatedValidData = true
         } else {
             val plan = ActivityRingAnimationPolicy.plan(
                 hasAnimatedValidData = hasAnimatedValidData,
@@ -104,6 +156,7 @@ internal fun ActivityRings(
     calories: Long?,
     sessionKey: String,
     reduceMotion: Boolean,
+    foreground: Boolean,
     stepGoal: Long? = null,
     distanceGoalMeters: Long? = null,
     calorieGoal: Long? = null
@@ -124,9 +177,9 @@ internal fun ActivityRings(
     val stepProgress = ActivityRingMath.progress(steps, stepGoal)
     val energyProgress = ActivityRingMath.progress(calories, calorieGoal)
     val distanceProgress = ActivityRingMath.progress(distanceMeters, distanceGoalMeters)
-    val visibleStepProgress = rememberAnimatedRingProgress(stepProgress?.fraction, sessionKey + ":steps", 100, reduceMotion)
-    val visibleEnergyProgress = rememberAnimatedRingProgress(energyProgress?.fraction, sessionKey + ":energy", 160, reduceMotion)
-    val visibleDistanceProgress = rememberAnimatedRingProgress(distanceProgress?.fraction, sessionKey + ":distance", 220, reduceMotion)
+    val visibleStepProgress = rememberAnimatedRingProgress(stepProgress?.fraction, sessionKey + ":steps", 100, reduceMotion, foreground)
+    val visibleEnergyProgress = rememberAnimatedRingProgress(energyProgress?.fraction, sessionKey + ":energy", 160, reduceMotion, foreground)
+    val visibleDistanceProgress = rememberAnimatedRingProgress(distanceProgress?.fraction, sessionKey + ":distance", 220, reduceMotion, foreground)
     val description = listOf(
         "Outer ring, steps: " + ringStatus(stepText, stepGoal, stepProgress),
         "Middle ring, energy: " + ringStatus(calorieText, calorieGoal, energyProgress),

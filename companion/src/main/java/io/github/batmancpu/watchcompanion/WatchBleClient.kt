@@ -53,6 +53,7 @@ internal data class WatchState(
     val dialHeight: Int? = null,
     val dialInfo: FitProDialInfo.DisplayInfo? = null,
     val dailySummary: FitProDailySummaryCodec.Summary? = null,
+    val dailySummaryReceivedAtMs: Long? = null,
     val activityReadPending: Boolean = false,
     val activityReadAttempted: Boolean = false,
     val activityReadResult: String = "Not requested",
@@ -866,7 +867,8 @@ internal class WatchBleClient(
             activityReadPending = true,
             activityReadAttempted = true,
             activityReadResult = "Waiting for watch activity summary",
-            dailySummary = null
+            dailySummary = null,
+            dailySummaryReceivedAtMs = null
         ))
         log("Sending one user-requested, read-only daily activity query.")
         val request = FitProDailySummaryCodec.request()
@@ -905,7 +907,7 @@ internal class WatchBleClient(
     private fun completeActivityRead(attempt: ActivitySummaryAttempt) {
         val summary = attempt.summary ?: return
         if (!attempt.writeConfirmed) return
-        publish(state.copy(dailySummary = summary))
+        publish(state.copy(dailySummary = summary, dailySummaryReceivedAtMs = System.currentTimeMillis()))
         finishActivityRead("Watch response received. Compare the candidate values with its fitness screen.")
     }
 
@@ -1455,6 +1457,7 @@ internal class WatchBleClient(
             timePending = false,
             dialPending = false,
             dailySummary = null,
+            dailySummaryReceivedAtMs = null,
             alarmRecords = null,
             wakeSchedule = null,
             disturbSchedule = null,

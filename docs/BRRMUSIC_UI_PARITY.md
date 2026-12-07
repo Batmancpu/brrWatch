@@ -58,4 +58,9 @@ Updated `WatchFacePreview.kt:PremiumWatchRenderer` with low-contrast case rim re
 
 ### Batch 8 — activity ring motion
 
-Fresh valid readings animate once with prescribed 100/160/220ms stagger and 1,300ms settle. New targets retarget from current progress without repeating entrance delays. Per-ring visible fractions are saveable across navigation and reset per connection/read session. Reduce Motion snaps to target. No repeated idle animation; physical frame capture and timing remain unverified. Batch 7 run `47750732203` passed.
+Fresh valid readings animate once with prescribed 100/160/220ms stagger and 1,300ms settle. New targets retarget from current progress without repeating entrance delays. Per-ring visible fractions are saveable across navigation and reset per connection/read session. Reduce Motion snaps to target. No repeated idle animation; physical frame capture and timing remain unverified. Exact run `47751520213` passed. Batch 7 run `47750732203` passed.
+
+
+### Batch 9 — truthful health and local goals
+
+Health shows the one-shot summary's actual phone receipt time and existing verified units. Optional phone-only steps, km distance and kcal goals are privately persisted after explicit save, validated before use, and never sent to the watch. Values and rings share synchronized entrance/retarget motion; foreground loss stops animation work. Unsupported health detail remains marked unavailable. No speculative history or polling. CI pending; phone UI and TalkBack checks not performed.

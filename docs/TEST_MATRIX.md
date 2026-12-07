@@ -133,4 +133,9 @@ Added unit coverage for null/invalid inputs, zero/partial/full progress, exact o
 
 ### Batch 8 animation policy
 
-Policy tests cover fresh-session stagger, later unstaggered retarget, Reduce Motion zero-duration behavior, and delay bounds. Composition lifecycle saves per-ring progress and starts no effects when values are stable. CI pending. No emulator/device motion capture.
+Policy tests cover fresh-session stagger, later unstaggered retarget, Reduce Motion zero-duration behavior, and delay bounds. Composition lifecycle saves per-ring progress and starts no effects when values are stable. Exact Actions run `47751520213` passed. No emulator/device motion capture.
+
+
+### Batch 9 health goals/freshness
+
+Tests validate blank/unset goals, exact km-to-meter conversion, and rejection of zero, negative, malformed/scientific notation, excessive precision and out-of-range values. Receipt timestamp capture/reset follows the current one-shot summary lifecycle; UI shows actual receipt time and current-connection-only scope. Ring and number animations share timing policy and stop on foreground loss. CI pending. Accessibility/device persistence not manually exercised.
