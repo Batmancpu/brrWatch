@@ -478,3 +478,8 @@ Batch 11 repair `34f1e1f71e246b2cd6482d0ed89b9d6ff99320bb` passed exact Android 
 ## Current execution handoff — Batch 13 (2026-12-07)
 
 Batch 12 header transition commit `8e9a28c8699363dcb3fed45bdbee70be32adbca9` passed exact Android Actions run `47756429116`: unit tests, debug APK assembly, APK signature/alignment/package/privacy checks, and artifact upload all succeeded. The title fade/crossfade and bounded scroll-alpha policy are covered by unit tests. Nested Settings BackHandler and saved page state were retained. No device/system predictive-back or visual screenshot validation was performed. Begin Batch 13 sequentially, update all context documents, and poll its exact workflow to terminal before proceeding.
+
+
+## Current execution handoff — Batch 13 Settings/contextual UI (in progress, 2026-12-07)
+
+Batch 12 title transition commit `8e9a28c8699363dcb3fed45bdbee70be32adbca9` passed exact run `47756429116`. Documentation-only verification commit `1fc8d771dc9ca330824b393f4b3df56d2ae0b5c3` is current parent. Batch 13 adds a searchable Activity contextual link to the existing Health tab, activity ring row icon, no-results clear action, and confirmed app-only appearance reset. Search policy tests are expanded. No permission/protocol changes. Commit Batch 13 with docs, poll exact Actions through terminal, inspect/repair failures, then update exact run evidence in the handoff and proceed to Batch 14.

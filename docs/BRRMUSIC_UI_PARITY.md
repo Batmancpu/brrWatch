@@ -79,3 +79,8 @@ The dock now supports continuous pill following during drag, release-to-nearest-
 ### Batch 12 — floating header and title motion
 
 Shared floating header now crossfades title destinations over 180ms (snaps with Reduce Motion), truncates long titles within its available width, and uses a tested bounded scroll fade. Back button and copy action keep 48dp targets; nested Settings continues through platform BackHandler and page-local saved state. No source code copied. Exact run `47756429116` passed; no visual or predictive-back device capture.
+
+
+### Batch 13 — Settings and contextual entry points
+
+Phone settings retain category groups and multi-term search. Activity goals/readings now appear under the Activity category and route to the established Health screen, keeping local goals and actual watch data in one editing location. Appearance includes a confirmation-based reset for phone-only theme/motion/glass preferences; no watch state is changed. Empty search has an inline clear affordance and the new Activity row has a ring glyph. No brrMusic source copied. CI pending; no device-scale/TalkBack validation.

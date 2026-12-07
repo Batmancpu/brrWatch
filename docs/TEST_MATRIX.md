@@ -154,3 +154,8 @@ Added minimum touch-target contract test. Existing unit tests plus app workflow 
 ### Batch 12 header and back state
 
 `PhoneHeaderScrollPolicyTest` covers rest, midpoint, fade bound, overscroll and reduced motion. Shared header compiles with the existing BackHandler and SaveableStateProvider page scroll state. Exact run `47756429116` passed. System predictive-back, TalkBack during crossfade, narrow screen screenshot and device scroll checks were not performed.
+
+
+### Batch 13 Settings/contextual UI
+
+`PhoneSettingsSearchTest` covers empty and whitespace search, case-insensitive multi-token matching, contextual Activity group terms, appearance reset terms, and rejection of unrelated capabilities. Source checks confirm the Activity row routes to the existing Health tab; appearance reset invokes only app appearance preference setters and explicitly preserves activity goals/watch settings. Exact Actions pending. Device accessibility, keyboard, narrow screen and dialog screenshots unverified.

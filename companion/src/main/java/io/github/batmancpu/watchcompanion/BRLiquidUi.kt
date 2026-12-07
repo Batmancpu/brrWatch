@@ -484,6 +484,11 @@ private fun SettingsGlyph(kind: String, tint: Color) {
             val stroke = Stroke(width = 1.8f * u, cap = StrokeCap.Round)
             fun p(x: Float, y: Float) = Offset(x * u, y * u)
             when (kind) {
+                "activity" -> {
+                    drawCircle(tint, 8f*u, p(12f,12f), style = stroke)
+                    drawCircle(tint, 5.5f*u, p(12f,12f), style = stroke)
+                    drawCircle(tint, 3f*u, p(12f,12f), style = stroke)
+                }
                 "diagnostics" -> {
                     val shield = Path().apply {
                         moveTo(12f*u, 2.5f*u); lineTo(20f*u, 6f*u); lineTo(20f*u, 12f*u)

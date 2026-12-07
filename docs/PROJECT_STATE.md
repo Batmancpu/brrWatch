@@ -395,3 +395,8 @@ Exact repair workflow `47755594501` SUCCESS; tests, debug assembly, signature/al
 ## 2026-12-07 — Batch 12 floating header transitions
 
 Shared header titles crossfade on destination/subpage changes with a short transition and reduced-motion snap. Long titles are single-line ellipsized to avoid colliding with back/copy controls. The scroll fade uses a pure bounded policy and remains fully visible under Reduce Motion. Existing BackHandler for nested Settings and SaveableStateProvider-backed destination scroll/edit state remain unchanged. Added scroll-alpha policy tests. Batch 12 source `8e9a28c8699363dcb3fed45bdbee70be32adbca9` passed exact Android run `47756429116` (unit tests, debug APK assembly, signature/alignment/package/privacy checks, artifact upload). No emulator/system predictive-back or visual transition capture. Full page-body transition capture remains a visual check.
+
+
+## 2026-12-07 — Batch 13 Settings/contextual UI (in progress)
+
+Settings index now includes the existing Activity surface under the searchable Activity group; opening it routes to the current Health tab so saved local goals and actual readings remain a single source of truth. The appearance page gains an explicit confirmation dialog for restoring app-only defaults (System theme, Reduce motion off, glass preference on). The reset leaves watch configuration and phone-only activity goals untouched. Search no-results offers an inline clear action. Added a dedicated activity-ring glyph and extended search policy tests for grouped/contextual terms. No new permissions, watch commands, data collection, or network access. Batch 13 source workflow pending; device accessibility/responsive checks not yet performed.

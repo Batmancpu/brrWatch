@@ -515,3 +515,8 @@ Applied preset-connected material controls across action buttons, panels, switch
 ## 2026-12-07 — Batch 12 floating header transitions
 
 Added a reduced-motion-aware crossfade for shared header titles, with single-line ellipsis at narrow widths, and extracted the existing scroll-edge opacity behavior into a pure bounded function with tests. The title is fully visible at rest/reduced motion and never fades below 0.84 alpha. Existing nested Settings BackHandler and saveable page scroll/edit states are retained. Exact run `47756429116` passed (unit tests, debug assembly, signature/alignment/package/privacy checks and artifact upload). No system predictive-back gesture, emulator transition screenshot or physical scroll comparison.
+
+
+## 2026-12-07 — Batch 13 Settings/contextual UI (in progress)
+
+Settings audit found grouped, multi-token search and persistent appearance toggles already present. Changes add a searchable Activity goals/readings entry routed to the existing Health screen, an accessible empty-search recovery action, and a confirmation dialog to reset only app appearance preferences. The reset preserves saved activity goals and all watch state. Added activity entry ring icon and tests for group/capability search. No new permissions or protocol operations. Android Actions run pending.

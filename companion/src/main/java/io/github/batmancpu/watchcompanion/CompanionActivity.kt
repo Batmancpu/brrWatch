@@ -470,7 +470,7 @@ class CompanionActivity : ComponentActivity() {
                             CompanionDestination.WATCH -> WatchTab { destination = it }
                             CompanionDestination.HEALTH -> HealthTab()
                             CompanionDestination.CUSTOMIZE -> WallpaperTab()
-                            CompanionDestination.SETTINGS -> SettingsTab(settingsPage) { settingsPage = it }
+                            CompanionDestination.SETTINGS -> SettingsTab(settingsPage, onNavigate = { settingsPage = it }, onOpenHealth = { destination = CompanionDestination.HEALTH })
                         }
                         Spacer(Modifier.height(12.dp + if (backdrop != null) padding.calculateBottomPadding() else 0.dp))
                     }
@@ -670,8 +670,9 @@ class CompanionActivity : ComponentActivity() {
         }
     }
 
-    @Composable private fun SettingsTab(page: String, onNavigate: (String) -> Unit) {
+    @Composable private fun SettingsTab(page: String, onNavigate: (String) -> Unit, onOpenHealth: () -> Unit) {
         var search by rememberSaveable { mutableStateOf("") }
+        var showAppearanceReset by rememberSaveable { mutableStateOf(false) }
         when (page) {
             "device" -> {
                 Section("Read-only controls") {
@@ -705,6 +706,13 @@ class CompanionActivity : ComponentActivity() {
                         GlassSwitch(checked = reducedMotion, onCheckedChange = { setPhoneReducedMotion(it) })
                     }
                 }
+                Section("Appearance defaults") {
+                    Text("Restore the app-only theme and visual preferences to their defaults. Watch settings and saved activity goals are not affected.",
+                        style = MaterialTheme.typography.bodySmall)
+                    GlassOutlineButton(onClick = { showAppearanceReset = true }) {
+                        Text("Restore appearance defaults")
+                    }
+                }
             }
             "diagnostics" -> {
                 DiagnosticsTab()
@@ -735,8 +743,9 @@ class CompanionActivity : ComponentActivity() {
                     trailingIcon = { if (search.isNotEmpty()) TextButton(onClick = { search = "" }) { Text("Clear") } })
                 val entries = listOf(
                     PhoneSettingsEntry("device", "Watch settings", "Alarms, display, DND and monitoring · read only", "Device", "alarm brightness raise wake sedentary reminder heart rate"),
-                    PhoneSettingsEntry("appearance", "Appearance", "Light, dark, system and reduced motion", "Personalization", "theme glass color animation"),
-                    PhoneSettingsEntry("diagnostics", "Advanced diagnostics", "Privacy, export, feature checks and logs", "System", "bluetooth report raw bytes notifications"),
+                    PhoneSettingsEntry("appearance", "Appearance", "Light, dark, system and reduced motion", "Personalization", "theme glass color animation reset"),
+                    PhoneSettingsEntry("activity", "Activity goals and readings", "Phone-only goals and available watch readings", "Activity", "steps distance energy calories health rings daily summary"),
+                    PhoneSettingsEntry("diagnostics", "Advanced diagnostics", "Privacy, export, feature checks and logs", "System", "bluetooth report raw bytes notifications privacy logs"),
                     PhoneSettingsEntry("media", "Media playback", "Earbuds and watch audio routing", "Device", "music audio earbuds playback Bluetooth play pause seek"),
                     PhoneSettingsEntry("about", "About brrWatch", "Version and device safety", "System", "app version firmware")
                 ).filter { it.matches(search) }
@@ -747,13 +756,38 @@ class CompanionActivity : ComponentActivity() {
                         Column(Modifier.padding(horizontal = 12.dp)) {
                             items.forEachIndexed { index, entry ->
                                 if (index > 0) HorizontalDivider()
-                                PhoneSettingsRow(entry.title, entry.subtitle, entry.id) { onNavigate(entry.id) }
+                                PhoneSettingsRow(entry.title, entry.subtitle, entry.id) {
+                                    if (entry.id == "activity") onOpenHealth() else onNavigate(entry.id)
+                                }
                             }
                         }
                     }
                 }
-                if (entries.isEmpty()) Text("No matching settings.")
+                if (entries.isEmpty()) {
+                    Section("No matching settings") {
+                        Text("Try a shorter search or another term.")
+                        GlassOutlineButton(onClick = { search = "" }) { Text("Clear search") }
+                    }
+                }
             }
+        }
+        if (showAppearanceReset) {
+            AlertDialog(
+                onDismissRequest = { showAppearanceReset = false },
+                title = { Text("Restore appearance defaults?") },
+                text = { Text("The app theme returns to System, Reduce motion turns off, and the glass preference returns to its default. Watch settings and activity goals stay unchanged.") },
+                confirmButton = {
+                    TextButton(onClick = {
+                        setPhoneAppearance(PhoneAppearance.SYSTEM)
+                        setPhoneReducedMotion(false)
+                        setPhoneOpticalGlass(true)
+                        showAppearanceReset = false
+                    }) { Text("Restore") }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showAppearanceReset = false }) { Text("Cancel") }
+                }
+            )
         }
     }
 
