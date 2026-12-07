@@ -17,38 +17,64 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 // Presentation-only widgets. They receive values, never a BLE client.
 @Composable
 internal fun WatchStatusStrip(connection: String, battery: Int?, timeSync: String = "—") {
-    val colors = MaterialTheme.colorScheme
-    val validBattery = battery?.takeIf { it in 0..100 }
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
-            Text("Connection", style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
-            Text(connection, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-        }
-        Column(Modifier.weight(1f)) {
-            Text("Battery reading", style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
-            Text(validBattery?.let { it.toString() + "%" } ?: "—", style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.SemiBold)
-            if (validBattery != null) {
-                val fill = if (validBattery <= 20) colors.error else colors.primary
-                Canvas(Modifier.fillMaxWidth().height(6.dp)) {
-                    drawRoundRect(colors.surfaceVariant, cornerRadius = CornerRadius(size.height / 2))
-                    if (validBattery > 0) drawRoundRect(fill, topLeft = Offset.Zero,
-                        size = Size(size.width * validBattery / 100f, size.height),
-                        cornerRadius = CornerRadius(size.height / 2))
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        if (maxWidth < 380.dp) {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    WatchStatusValue("Connection", connection, Modifier.weight(1f))
+                    WatchBatteryValue(battery, Modifier.weight(1f))
                 }
+                WatchStatusValue("Time sync", timeSync, Modifier.fillMaxWidth())
+            }
+        } else {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                WatchStatusValue("Connection", connection, Modifier.weight(1f))
+                WatchBatteryValue(battery, Modifier.weight(1f))
+                WatchStatusValue("Time sync", timeSync, Modifier.weight(1f))
             }
         }
-        Column(Modifier.weight(1f)) {
-            Text("Time sync", style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
-            Text(timeSync, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold,
-                maxLines = 2)
+    }
+}
+
+@Composable
+private fun WatchStatusValue(label: String, value: String, modifier: Modifier = Modifier) {
+    val colors = MaterialTheme.colorScheme
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(label, style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
+        Text(value, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 2)
+    }
+}
+
+@Composable
+private fun WatchBatteryValue(battery: Int?, modifier: Modifier = Modifier) {
+    val colors = MaterialTheme.colorScheme
+    val validBattery = battery?.takeIf { it in 0..100 }
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text("Battery reading", style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
+        Text(validBattery?.let { "$it%" } ?: "—", style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.SemiBold)
+        if (validBattery != null) {
+            val fill = if (validBattery <= 20) colors.error else colors.primary
+            Canvas(
+                Modifier.fillMaxWidth().height(6.dp).semantics {
+                    progressBarRangeInfo = ProgressBarRangeInfo(validBattery.toFloat(), 0f..100f)
+                }
+            ) {
+                drawRoundRect(colors.surfaceVariant, cornerRadius = CornerRadius(size.height / 2))
+                if (validBattery > 0) drawRoundRect(fill, topLeft = Offset.Zero,
+                    size = Size(size.width * validBattery / 100f, size.height),
+                    cornerRadius = CornerRadius(size.height / 2))
+            }
         }
     }
 }

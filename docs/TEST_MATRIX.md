@@ -164,3 +164,8 @@ Added minimum touch-target contract test. Existing unit tests plus app workflow 
 ### Batch 14 Dashboard/diagnostics
 
 `DashboardSummaryPolicyTest` verifies time-sync text for disabled/not-attempted, enabled/not-attempted, pending, ACK requiring manual display check, rejection, and unknown acceptance. Source review confirms the dashboard renderer disclaimer, only reported identity fields, separate connection/battery/time sync, current summary/local wallpaper labels, and synthetic preview UI has no phone or watch action path. Exact run `47757942809` passed. No hardware state or physical clock-display verification performed.
+
+
+### Batch 15 full regression
+
+Static audit checked package/version and release verifier, permission allowlist, absence of notification listener/Internet capabilities, protected endpoint allowlists, existing connection safety tests, and wallpaper-local-only paths. Dashboard status uses responsive width under 380dp and exposes ProgressBarRangeInfo for valid battery values only; no range is emitted when unavailable/out-of-range. Exact CI pending. Android device, TalkBack, visual mode comparison, gestures, memory and frame profiling remain device/tool-limited.

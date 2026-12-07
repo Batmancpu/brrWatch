@@ -89,3 +89,8 @@ Phone settings retain category groups and multi-term search. Activity goals/read
 ### Batch 14 — dashboard status and local diagnostics
 
 The shared watch renderer remains the dashboard focal point and is labeled as a phone-only illustration. Dashboard now surfaces connection, battery and time-sync separately; reported model/firmware; current-connection activity availability; and selected local wallpaper state. Sync text reports only available evidence and still asks the owner to check the physical display after ACK. Diagnostics has static synthetic notification/call sample cards marked phone-only; they create no system notifications/calls and read no phone content. No brrMusic source copied. Exact run `47757942809` passed; no hardware/physical visual verification.
+
+
+### Batch 15 — responsive and accessibility regression
+
+Dashboard status reflows its connection/battery/time-sync summaries into two compact rows when available width is below 380dp. Valid battery graphics expose progress range semantics; text value remains visible. Shared glass renderer and other control families unchanged. No brrMusic source copied. Exact Android CI pending; physical and TalkBack screenshot checks unavailable.

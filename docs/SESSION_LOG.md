@@ -527,3 +527,8 @@ Settings audit found grouped, multi-token search and persistent appearance toggl
 ## 2026-12-07 — Batch 14 Dashboard/diagnostics (in progress)
 
 Dashboard focal watch renderer retains its phone-only disclaimer. Added reported model and firmware when connected, independent time-sync summary alongside connection and battery, and truthful Health/current-local-wallpaper card descriptions. Time-sync summary policy avoids treating GATT write or ACK as proof that the watch clock is correct. Diagnostics gains explicit static local-only synthetic notification/call previews; no phone notification/call permissions, external intents, or BLE calls were added for previews. `DashboardSummaryPolicyTest` covers pending, disabled/not-run, awaiting, acknowledged-but-verify, rejection and unknown acceptance. Exact run `47757942809` passed: tests, debug assembly, signature/alignment/package/privacy checks and artifact upload.
+
+
+## 2026-12-07 — Batch 15 full polish/regression (in progress)
+
+Source audit reviewed AndroidManifest.xml, debug/release CI and tools/verify-release.sh. Existing identity io.github.batmancpu.watchcompanion, version 0.4.8/13, certificate pin, backup-confirmation gate, monotonic release code and permission allowlist are intact. ProtocolSafetyTest and WatchConnectionSafetyTest preserve endpoint and target safety. Fixed dashboard status layout to reflow on narrow available width and added semantic range info to the displayed battery bar. No version bump or key access. Device/TalkBack visual review unavailable. Exact Actions pending.
