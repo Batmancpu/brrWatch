@@ -128,4 +128,4 @@ The parser's public unit test now generates a synthetic frame instead of embeddi
 
 ### Batch 7 ring math
 
-Added unit coverage for null/invalid inputs, zero/partial/full progress, exact over-goal percentage with bounded rendering, and `Long.MAX_VALUE` overflow safety. The UI remains track-only while goals are unset. CI run is pending; this does not constitute device rendering or decoded-value validation.
+Added unit coverage for null/invalid inputs, zero/partial/full progress, exact over-goal percentage with bounded rendering, and `Long.MAX_VALUE` overflow safety. The UI remains track-only while goals are unset. Exact Actions run `47750732203` passed; this does not constitute device rendering or decoded-value validation.
