@@ -36,7 +36,10 @@ internal class PhoneBackdrop(val source: GraphicsLayer) {
 
 @Composable
 internal fun rememberPhoneBackdrop(enabled: Boolean): PhoneBackdrop? {
-    if (!enabled || Build.VERSION.SDK_INT < 31) return null
+    val preset = LocalZenithAppearance.current
+    val canUseGlass = preset.liquidGlass || preset.frostedGlass
+    if (!enabled || Build.VERSION.SDK_INT < 31 || !canUseGlass || !preset.canvasLiveBlurPanels ||
+        preset.reduceDynamicBlur || preset.highPerformanceMode) return null
     val source = rememberGraphicsLayer()
     return remember(source) { PhoneBackdrop(source) }
 }
@@ -61,14 +64,30 @@ internal fun Modifier.capturePhoneBackdrop(backdrop: PhoneBackdrop?, base: Color
 internal fun Modifier.samplePhoneBackdrop(backdrop: PhoneBackdrop?): Modifier {
     if (backdrop == null) return this
     return composed {
+        val preset = LocalZenithAppearance.current
         val sample = rememberGraphicsLayer()
         var origin by remember { mutableStateOf(Offset.Zero) }
         Modifier.onGloballyPositioned { origin = it.positionInRoot() }.drawWithCache {
-            val radius = 12.dp.toPx()
-            val effect = if (Build.VERSION.SDK_INT >= 33 && size.width > 1f && size.height > 1f) {
-                runCatching { lensEffect(size.width, size.height, radius, 3.dp.toPx()) }.getOrNull()
+            val quality = (preset.custom.quality * (if (preset.highPerformanceMode) .45f else 1f))
+                .coerceIn(.2f, 1f)
+            val baseRadius = (12.dp.toPx() * quality * preset.custom.blur.coerceIn(0f, 2f))
+                .coerceIn(.5f, 24f)
+            val radius = if (preset.frostedGlass) baseRadius * 1.4f else baseRadius
+            val lensEnabled = Build.VERSION.SDK_INT >= 33 && preset.liquidGlass && !preset.frostedGlass &&
+                !preset.reduceDynamicBlur && !preset.highPerformanceMode
+            val effect = if (lensEnabled && size.width > 1f && size.height > 1f) {
+                runCatching {
+                    lensEffect(
+                        size.width,
+                        size.height,
+                        radius,
+                        3.dp.toPx() * quality * preset.custom.refraction.coerceIn(0f, 2f),
+                        preset.custom.refractionWidth.coerceIn(.1f, 1.5f),
+                        (preset.custom.saturation * if (preset.frostedGlass) 1.15f else 1f).coerceIn(0f, 2f)
+                    )
+                }.getOrNull()
             } else null
-            // Reuse the effect until size/density changes; no shader creation on scroll frames.
+            // Cache this bounded effect by layout/preset inputs, not per frame.
             sample.renderEffect = effect ?: BlurEffect(radius, radius, TileMode.Clamp)
             onDrawWithContent {
                 if (size.width >= 1f && size.height >= 1f && backdrop.source.size != IntSize.Zero) {
@@ -87,21 +106,29 @@ internal fun Modifier.samplePhoneBackdrop(backdrop: PhoneBackdrop?): Modifier {
 // Original bounded lens displacement: distorts only the sampled navigation
 // backdrop, never icons, text, input coordinates or device content.
 @android.annotation.TargetApi(33)
-private fun lensEffect(width: Float, height: Float, blur: Float, strength: Float): RenderEffect {
+private fun lensEffect(width: Float, height: Float, blur: Float, strength: Float, refractionWidth: Float, saturation: Float): RenderEffect {
     val shader = android.graphics.RuntimeShader("""
         uniform shader image;
         uniform float2 resolution;
         uniform float strength;
+        uniform float refractionWidth;
+        uniform float saturation;
         half4 main(float2 p) {
             float2 halfSize = max(resolution * 0.5, float2(1.0));
             float2 q = (p - halfSize) / halfSize;
-            float edge = smoothstep(0.48, 1.0, max(abs(q.x), abs(q.y)));
+            float edgeStart = clamp(1.0 - refractionWidth * 0.65, 0.2, 0.95);
+            float edge = smoothstep(edgeStart, 1.0, max(abs(q.x), abs(q.y)));
             float2 warped = clamp(p - q * edge * strength, float2(0.0), resolution - float2(1.0));
-            return image.eval(warped);
+            half4 sampled = image.eval(warped);
+            float luminance = dot(sampled.rgb, float3(0.2126, 0.7152, 0.0722));
+            sampled.rgb = mix(float3(luminance), sampled.rgb, saturation);
+            return sampled;
         }
     """.trimIndent())
     shader.setFloatUniform("resolution", width, height)
     shader.setFloatUniform("strength", strength)
+    shader.setFloatUniform("refractionWidth", refractionWidth)
+    shader.setFloatUniform("saturation", saturation)
     val blurred = android.graphics.RenderEffect.createBlurEffect(blur, blur, android.graphics.Shader.TileMode.CLAMP)
     val lens = android.graphics.RenderEffect.createRuntimeShaderEffect(shader, "image")
     return android.graphics.RenderEffect.createChainEffect(lens, blurred).asComposeRenderEffect()

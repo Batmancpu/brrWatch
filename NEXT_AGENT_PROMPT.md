@@ -457,4 +457,9 @@ Batch 7 commit `aaa45d0371e29d7c06a03b67bb45289374625a73` passed exact run `4775
 
 ## Current execution handoff — Batch 9 (2026-12-07)
 
-Batch 8 commit `4172b481f53a88a4ab77d493e0497164e089a117`; exact run `47751520213` SUCCESS. Batch 9 adds explicit-save phone-only local goals, accurate received timestamp for the one-shot summary, synchronized ring/value animation and unchanged watch-read safety. Commit against current main, poll exact workflow to terminal, repair if needed, then continue Batch 10. Physical visual/accessibility checks remain unperformed.
+Batch 8 commit `4172b481f53a88a4ab77d493e0497164e089a117`; exact run `47751520213` SUCCESS. Batch 9 commit `46b11bc8dbc8c623489d7cbc3602b1013c39af00` passed exact Actions run `47752689468`. It adds explicit-save phone-only goals, accurate summary receipt time, synchronized ring/value animation and unchanged watch-read safety. Batch 10 is next; physical visual/accessibility checks remain unperformed.
+
+
+## Current execution handoff — Batch 10 (2026-12-07)
+
+Batch 9 source `46b11bc8dbc8c623489d7cbc3602b1013c39af00` passed exact run `47752689468` (tests, debug assemble, signature/alignment, package/privacy checks, artifact). Batch 10 updates shared glass materials and controls with API 26–30 fallback, API31–32 blur, API33+ lens, local rendering only, reduced-motion/high-performance gates, and 48dp control contract test. Batch10 run pending. Continue with Batch 11 only after exact workflow terminal success; repair any failing step and commit repair.

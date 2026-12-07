@@ -69,6 +69,10 @@ internal data class ZenithAppearancePreset(
 
 internal val LocalZenithAppearance = staticCompositionLocalOf { ZenithAppearancePreset.APPROVED }
 
+internal object ZenithComponentMetrics {
+    const val MIN_TOUCH_TARGET_DP = 48
+}
+
 internal data class ZenithColorTokens(
     val background: Color, val elevated: Color, val glassTint: Color,
     val primaryText: Color, val secondaryText: Color, val accent: Color,

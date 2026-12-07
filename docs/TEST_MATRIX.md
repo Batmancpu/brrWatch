@@ -138,4 +138,9 @@ Policy tests cover fresh-session stagger, later unstaggered retarget, Reduce Mot
 
 ### Batch 9 health goals/freshness
 
-Tests validate blank/unset goals, exact km-to-meter conversion, and rejection of zero, negative, malformed/scientific notation, excessive precision and out-of-range values. Receipt timestamp capture/reset follows the current one-shot summary lifecycle; UI shows actual receipt time and current-connection-only scope. Ring and number animations share timing policy and stop on foreground loss. CI pending. Accessibility/device persistence not manually exercised.
+Tests validate blank/unset goals, exact km-to-meter conversion, and rejection of zero, negative, malformed/scientific notation, excessive precision and out-of-range values. Receipt timestamp capture/reset follows the current one-shot summary lifecycle; UI shows actual receipt time and current-connection-only scope. Ring and number animations share timing policy and stop on foreground loss. Exact Actions run `47752689468` passed. Accessibility/device persistence not manually exercised.
+
+
+### Batch 10 glass/control checks
+
+Added minimum touch-target contract test. Existing unit tests plus app workflow will compile/test custom controls, validate manifest/package and upload debug APK. Static source review covers API-tier gating, local-only display-layer use, preset effect inputs, switch role/enabled semantics, and Reduced Motion path. CI pending; no visual/emulator reference comparison or interaction test claimed.

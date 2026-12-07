@@ -63,4 +63,9 @@ Fresh valid readings animate once with prescribed 100/160/220ms stagger and 1,30
 
 ### Batch 9 — truthful health and local goals
 
-Health shows the one-shot summary's actual phone receipt time and existing verified units. Optional phone-only steps, km distance and kcal goals are privately persisted after explicit save, validated before use, and never sent to the watch. Values and rings share synchronized entrance/retarget motion; foreground loss stops animation work. Unsupported health detail remains marked unavailable. No speculative history or polling. CI pending; phone UI and TalkBack checks not performed.
+Health shows the one-shot summary's actual phone receipt time and existing verified units. Optional phone-only steps, km distance and kcal goals are privately persisted after explicit save, validated before use, and never sent to the watch. Values and rings share synchronized entrance/retarget motion; foreground loss stops animation work. Unsupported health detail remains marked unavailable. No speculative history or polling. Exact run `47752689468` passed; phone UI and TalkBack checks not performed.
+
+
+### Batch 10 — shared glass controls
+
+The app-wide panel, primary/outline actions, switch, appearance segments, crop slider card and floating-dock backdrop now use the approved appearance custom values. Tint/rim/shadow style the controls; configured blur/refraction/saturation are confined to the dock backdrop. The local GPU backdrop samples only the app-owned page layer; blur is available from API31 and bounded lens/refraction from API33, with API26–30 gradient fallback and configurable high-performance/reduced-dynamic-blur fallback. No view/screen capture permission. Controls preserve Material accessibility semantics and 48dp targets; switch, segments and press use reduced-motion-aware motion. GPL source was not copied. Visual screenshot comparison remains unavailable, so parity is still partial pending visual validation; CI pending.

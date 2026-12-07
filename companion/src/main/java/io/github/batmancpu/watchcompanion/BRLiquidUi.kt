@@ -15,6 +15,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -94,10 +95,15 @@ internal fun GlassPanel(modifier: Modifier = Modifier, content: @Composable () -
     val shape = RoundedCornerShape(26.dp)
     val dark = colors.background == Color(0xFF08090B)
     val panelTint = if (preset.liquidGlass) preset.custom.tint else if (preset.frostedGlass) 0.82f else 1f
-    Box(modifier.clip(shape).background(
+    val staticFallback = preset.reduceDynamicBlur || preset.highPerformanceMode
+    val panelBrush = if (staticFallback) {
+        Brush.verticalGradient(listOf(colors.surface, colors.surface, colors.surfaceVariant.copy(alpha = .86f)))
+    } else {
         Brush.verticalGradient(listOf(colors.surface.copy(alpha = (.98f * panelTint).coerceIn(0f, 1f)),
             colors.surface.copy(alpha = (.87f * panelTint).coerceIn(0f, 1f)), colors.surfaceVariant.copy(alpha = (.47f * panelTint).coerceIn(0f, 1f))))
-    ).border(1.dp, Brush.linearGradient(listOf(
+    }
+    Box(modifier.shadow((preset.custom.shadow.coerceIn(0f, 2f) * 3f).dp, shape, clip = false).clip(shape).background(panelBrush)
+        .border(1.dp, Brush.linearGradient(listOf(
         Color.White.copy(alpha = (if (dark) .24f else .92f) * preset.custom.rim),
         colors.outline.copy(alpha = (if (dark) .30f else .18f) * preset.custom.rim),
         colors.outline.copy(alpha = .09f)
@@ -217,16 +223,82 @@ internal fun Modifier.elasticPress(interactions: MutableInteractionSource): Modi
 
 @Composable
 internal fun GlassActionButton(onClick: () -> Unit, enabled: Boolean = true, content: @Composable RowScope.() -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val preset = LocalZenithAppearance.current
+    val shape = RoundedCornerShape(50)
     val interactions = remember { MutableInteractionSource() }
-    Button(onClick = onClick, enabled = enabled, interactionSource = interactions,
-        modifier = Modifier.elasticPress(interactions), shape = RoundedCornerShape(50), content = content)
+    val tint = preset.custom.tint.coerceIn(.35f, 1f)
+    val fill = if (enabled) listOf(
+        colors.primary.copy(alpha = .96f * tint),
+        colors.primary.copy(alpha = .82f * tint),
+        colors.primaryContainer.copy(alpha = .92f * tint)
+    ) else listOf(colors.surfaceVariant, colors.surfaceVariant.copy(alpha = .82f))
+    val rim = Brush.verticalGradient(listOf(
+        Color.White.copy(alpha = if (enabled) .78f else .35f),
+        colors.outline.copy(alpha = .22f)
+    ))
+    Surface(
+        onClick = onClick,
+        enabled = enabled,
+        interactionSource = interactions,
+        modifier = Modifier.heightIn(min = ZenithComponentMetrics.MIN_TOUCH_TARGET_DP.dp)
+            .shadow(if (enabled) (preset.custom.shadow.coerceIn(0f, 2f) * 3f).dp else 0.dp, shape)
+            .clip(shape)
+            .background(Brush.verticalGradient(fill))
+            .border(1.dp, rim, shape)
+            .elasticPress(interactions),
+        shape = shape,
+        color = Color.Transparent,
+        contentColor = if (enabled) Color.White else colors.onSurfaceVariant,
+        shadowElevation = 0.dp
+    ) {
+        Row(
+            Modifier.heightIn(min = ZenithComponentMetrics.MIN_TOUCH_TARGET_DP.dp)
+                .padding(horizontal = 20.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically,
+            content = content
+        )
+    }
 }
 
 @Composable
 internal fun GlassOutlineButton(onClick: () -> Unit, enabled: Boolean = true, content: @Composable RowScope.() -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val preset = LocalZenithAppearance.current
+    val shape = RoundedCornerShape(50)
     val interactions = remember { MutableInteractionSource() }
-    OutlinedButton(onClick = onClick, enabled = enabled, interactionSource = interactions,
-        modifier = Modifier.elasticPress(interactions), shape = RoundedCornerShape(50), content = content)
+    val rim = Brush.linearGradient(listOf(
+        Color.White.copy(alpha = if (enabled) .76f else .32f),
+        colors.primary.copy(alpha = if (enabled) .42f else .18f),
+        colors.outline.copy(alpha = .28f)
+    ))
+    Surface(
+        onClick = onClick,
+        enabled = enabled,
+        interactionSource = interactions,
+        modifier = Modifier.heightIn(min = ZenithComponentMetrics.MIN_TOUCH_TARGET_DP.dp)
+            .shadow(if (enabled) (preset.custom.shadow.coerceIn(0f, 2f) * 2f).dp else 0.dp, shape)
+            .clip(shape)
+            .background(Brush.verticalGradient(listOf(
+                colors.surfaceVariant.copy(alpha = if (enabled) .60f else .30f),
+                colors.surface.copy(alpha = if (enabled) .34f else .20f)
+            )))
+            .border(1.dp, rim, shape)
+            .elasticPress(interactions),
+        shape = shape,
+        color = Color.Transparent,
+        contentColor = colors.onSurface,
+        shadowElevation = 0.dp
+    ) {
+        Row(
+            Modifier.heightIn(min = ZenithComponentMetrics.MIN_TOUCH_TARGET_DP.dp)
+                .padding(horizontal = 20.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically,
+            content = content
+        )
+    }
 }
 
 @Composable
@@ -372,31 +444,109 @@ internal fun PhoneSearchGlyph() {
 @Composable
 internal fun GlassSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit, enabled: Boolean = true) {
     val colors = MaterialTheme.colorScheme
+    val reduced = LocalPhoneReducedMotion.current
     val interactions = remember { MutableInteractionSource() }
-    Switch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled,
-        modifier = Modifier.elasticPress(interactions), interactionSource = interactions,
-        colors = SwitchDefaults.colors(
-            checkedThumbColor = Color.White, checkedTrackColor = colors.primary,
-            checkedBorderColor = colors.primary, uncheckedThumbColor = colors.onSurfaceVariant,
-            uncheckedTrackColor = colors.surfaceVariant, uncheckedBorderColor = colors.outline.copy(alpha = .50f)
-        ))
+    val thumbPosition by animateFloatAsState(
+        targetValue = if (checked) .72f else .28f,
+        animationSpec = if (reduced) snap() else spring(dampingRatio = .76f, stiffness = 520f),
+        label = "glassSwitchThumb"
+    )
+    Box(
+        Modifier.sizeIn(minWidth = 56.dp, minHeight = ZenithComponentMetrics.MIN_TOUCH_TARGET_DP.dp)
+            .elasticPress(interactions)
+            .toggleable(
+                value = checked,
+                enabled = enabled,
+                role = Role.Switch,
+                interactionSource = interactions,
+                indication = null,
+                onValueChange = onCheckedChange
+            ),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(Modifier.size(width = 52.dp, height = 32.dp)) {
+            val alpha = if (enabled) 1f else .42f
+            val radius = size.height / 2f
+            val track = if (checked) Brush.verticalGradient(listOf(
+                colors.primary.copy(alpha = .98f * alpha),
+                colors.primaryContainer.copy(alpha = .94f * alpha)
+            )) else Brush.verticalGradient(listOf(
+                colors.surfaceVariant.copy(alpha = .94f * alpha),
+                colors.surfaceVariant.copy(alpha = .72f * alpha)
+            ))
+            drawRoundRect(track, cornerRadius = CornerRadius(radius))
+            drawRoundRect(
+                color = Color.White.copy(alpha = if (checked) .54f * alpha else .44f * alpha),
+                cornerRadius = CornerRadius(radius),
+                style = Stroke(width = 1.dp.toPx())
+            )
+            val thumbRadius = 10.5f.dp.toPx()
+            val center = Offset(size.width * thumbPosition, size.height / 2f)
+            drawCircle(Color.Black.copy(alpha = .16f * alpha), thumbRadius, center + Offset(0f, 1.dp.toPx()))
+            drawCircle(
+                brush = Brush.radialGradient(
+                    listOf(Color.White.copy(alpha = alpha), colors.surface.copy(alpha = alpha * .93f)),
+                    center = center,
+                    radius = thumbRadius * 1.35f
+                ),
+                radius = thumbRadius,
+                center = center
+            )
+            drawCircle(Color.White.copy(alpha = .86f * alpha), thumbRadius, center,
+                style = Stroke(width = .7f.dp.toPx()))
+        }
+    }
 }
 
 @Composable
 internal fun PhoneAppearanceSegments(selected: PhoneAppearance, onSelect: (PhoneAppearance) -> Unit) {
     val colors = MaterialTheme.colorScheme
+    val preset = LocalZenithAppearance.current
+    val reduced = LocalPhoneReducedMotion.current
     val shape = RoundedCornerShape(28.dp)
-    Row(Modifier.fillMaxWidth().clip(shape).background(colors.surfaceVariant.copy(alpha = .65f))
-        .padding(4.dp).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-        PhoneAppearance.values().forEach { option ->
+    val options = PhoneAppearance.values()
+    Row(
+        Modifier.fillMaxWidth().clip(shape)
+            .background(Brush.verticalGradient(listOf(
+                colors.surfaceVariant.copy(alpha = .68f * preset.custom.tint.coerceIn(.35f, 1f)),
+                colors.surface.copy(alpha = .50f)
+            )))
+            .border(1.dp, Brush.linearGradient(listOf(
+                Color.White.copy(alpha = .44f * preset.custom.rim),
+                colors.outline.copy(alpha = .22f)
+            )), shape)
+            .padding(4.dp).selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(3.dp)
+    ) {
+        options.forEach { option ->
             val active = option == selected
             val interactions = remember { MutableInteractionSource() }
-            Box(Modifier.weight(1f).heightIn(min = 48.dp).elasticPress(interactions).clip(shape)
-                .background(if (active) colors.primaryContainer else Color.Transparent)
-                .selectable(selected = active, role = Role.RadioButton, interactionSource = interactions, indication = null,
-                    onClick = { onSelect(option) }).padding(6.dp), contentAlignment = Alignment.Center) {
+            val pillAlpha by animateFloatAsState(
+                targetValue = if (active) 1f else 0f,
+                animationSpec = if (reduced) snap() else spring(dampingRatio = .78f, stiffness = 440f),
+                label = "glassSegmentSelection"
+            )
+            Box(
+                Modifier.weight(1f).heightIn(min = ZenithComponentMetrics.MIN_TOUCH_TARGET_DP.dp)
+                    .elasticPress(interactions).clip(shape)
+                    .background(Brush.verticalGradient(listOf(
+                        colors.primaryContainer.copy(alpha = pillAlpha * .98f),
+                        colors.primaryContainer.copy(alpha = pillAlpha * .66f)
+                    )))
+                    .border(1.dp, colors.primary.copy(alpha = pillAlpha * .30f), shape)
+                    .selectable(
+                        selected = active,
+                        role = Role.RadioButton,
+                        interactionSource = interactions,
+                        indication = null,
+                        onClick = { onSelect(option) }
+                    )
+                    .padding(6.dp),
+                contentAlignment = Alignment.Center
+            ) {
                 Text(option.title, color = if (active) colors.onPrimaryContainer else colors.onSurfaceVariant,
-                    style = MaterialTheme.typography.labelLarge, fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal)
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal)
             }
         }
     }
@@ -406,14 +556,25 @@ internal fun PhoneAppearanceSegments(selected: PhoneAppearance, onSelect: (Phone
 internal fun PhoneCropSlider(label: String, value: Float, valueRange: ClosedFloatingPointRange<Float>,
                              displayValue: String, onValueChange: (Float) -> Unit) {
     val colors = MaterialTheme.colorScheme
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
-        .background(colors.surfaceVariant.copy(alpha = .30f)).padding(horizontal = 12.dp, vertical = 6.dp)) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(label, style = MaterialTheme.typography.labelLarge)
-            Text(displayValue, color = colors.primary, style = MaterialTheme.typography.labelLarge)
+    GlassPanel(Modifier.fillMaxWidth()) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text(label, style = MaterialTheme.typography.labelLarge)
+                Text(displayValue, color = colors.primary, style = MaterialTheme.typography.labelLarge)
+            }
+            Slider(
+                value = value,
+                valueRange = valueRange,
+                onValueChange = onValueChange,
+                modifier = Modifier.semantics { contentDescription = label },
+                colors = SliderDefaults.colors(
+                    thumbColor = Color.White,
+                    activeTrackColor = colors.primary,
+                    inactiveTrackColor = colors.outline.copy(alpha = .28f),
+                    activeTickColor = colors.onPrimary.copy(alpha = .55f),
+                    inactiveTickColor = colors.onSurfaceVariant.copy(alpha = .38f)
+                )
+            )
         }
-        Slider(value = value, valueRange = valueRange, onValueChange = onValueChange,
-            colors = SliderDefaults.colors(thumbColor = colors.primary,
-                activeTrackColor = colors.primary, inactiveTrackColor = colors.outline.copy(alpha = .25f)))
     }
 }

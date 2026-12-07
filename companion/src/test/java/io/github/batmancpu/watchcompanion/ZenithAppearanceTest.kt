@@ -43,4 +43,8 @@ class ZenithAppearanceTest {
         assertEquals(Color(0xFFFFAD32), dark.warning)
         assertEquals(Color(0xFFFF4655), dark.error)
     }
+    @Test fun sharedInteractiveControlsKeepFortyEightDpMinimumTargets() {
+        assertEquals(48, ZenithComponentMetrics.MIN_TOUCH_TARGET_DP)
+    }
 }
+
