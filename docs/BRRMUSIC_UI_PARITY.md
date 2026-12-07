@@ -98,4 +98,4 @@ Dashboard status reflows its connection/battery/time-sync summaries into two com
 
 ### Batch 16 — v0.4.9 release candidate
 
-Release notes consolidate the phone-side Zenith work and retain the physical validation caveats. Candidate package/version is io.github.batmancpu.watchcompanion v0.4.9/code 14; the app's glass/watch/wallpaper rendering remains an Android phone UI and sends no wallpaper to the watch. Release preflight pending; no production asset published yet.
+Release notes consolidate the phone-side Zenith work and retain the physical validation caveats. Candidate package/version is io.github.batmancpu.watchcompanion v0.4.9/code 14; the app's glass/watch/wallpaper rendering remains an Android phone UI and sends no wallpaper to the watch. Version-preparation commit passed Android run 47759205527 and release test/lint/build run 47759205516. Final signed production workflow pending; do not assume a public asset until release/API verification.

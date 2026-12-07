@@ -1,4 +1,5 @@
 name: Signed T700 release
+# A Release-prefixed main commit is the explicit, auditable production publish trigger.
 on:
   push:
     branches: [main]

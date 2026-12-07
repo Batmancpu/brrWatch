@@ -173,4 +173,4 @@ Static audit checked package/version and release verifier, permission allowlist,
 
 ### Batch 16 signed production release gate (preflight)
 
-Candidate v0.4.9/code 14. Exact debug test/assemble workflow and release unit-test/lint/assemble workflow must pass first with publication skipped. Then the release-prefixed commit must run the exact signing workflow against main. Verify pinned certificate, package/version/SDK, alignment, permission allowlist, SHA-256 asset, release tag and public APK asset. All workflows pending; no public v0.4.9 asset yet. Physical watch/UI checks remain unavailable.
+Candidate v0.4.9/code 14. Preflight passed on version-prep SHA eea7c2d5d430e9f273803ba190a157926b7c6e38: Android 47759205527 SUCCESS and release 47759205516 SUCCESS (tests, lint, release assembly; publishing skipped). Final release-trigger SHA must pass exact signed workflow. Verify pinned certificate, package/version/SDK, alignment, permission allowlist, SHA-256, release tag and public APK asset. Final publication pending. Physical watch/UI checks remain unavailable.

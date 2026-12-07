@@ -6,7 +6,7 @@ An owner-controlled Android companion for the T700 Pro Max, developed independen
 
 ## Current release
 
-The latest verified release is [T700 Companion v0.4.8](https://github.com/Batmancpu/brrWatch/releases/tag/v0.4.8), versionCode 13. Check [GitHub Releases](https://github.com/Batmancpu/brrWatch/releases/latest) for the current verified update. Package `io.github.batmancpu.watchcompanion` is unchanged. It is signed with the owner's permanent release key and distributed as a direct APK for Obtainium. See [release process](docs/RELEASE_PROCESS.md).
+The latest signed release is [T700 Companion v0.4.9](https://github.com/Batmancpu/brrWatch/releases/tag/v0.4.9), versionCode 14. Download the direct APK from [GitHub Releases](https://github.com/Batmancpu/brrWatch/releases/latest) or add the repository to Obtainium. Package `io.github.batmancpu.watchcompanion` is unchanged. It is signed with the owner's permanent release key and distributed as a direct APK for Obtainium. See [release process](docs/RELEASE_PROCESS.md).
 
 ## Brand assets
 
@@ -20,7 +20,9 @@ The same approved color artwork is used in light and dark mode. [Transparent art
 - Set watch time with a deliberate action, or enable a new off-by-default one-shot automatic sync after the exact watch identity is verified. The owner reports that manual sync works physically; automatic sync still needs a phone/watch test.
 - Read the display profile through the known normal metadata request. The physical watch reports **240 × 286**, `H22` / `LY726`, config `0`, algorithm `2`.
 - Select a local photo, pan and zoom it in a watch-shaped preview, and export the exact-size cropped PNG.
-- Use separate Watch, Wallpaper and Diagnostics screens instead of one long settings page.
+- Use Watch, Health, Customize and searchable Settings screens with grouped contextual controls.
+- Set optional activity-ring goals locally; watch readings remain current-connection data and unsupported measurements are labeled unavailable.
+- Preview synthetic notification or call cards locally in Diagnostics; no Android notifications or calls are created.
 - Copy a structured diagnostic report from the header with one tap; raw packets remain opt-in.
 
 The current image editor does **not** upload a face to the watch. The reference app's algorithm-2 path requires a model-specific font/template binary; its exact H22/LY726 resource and physical transfer completion have not been verified. No guessed image-only transfer is sent. See [protocol research](docs/PROTOCOL_RESEARCH.md).
