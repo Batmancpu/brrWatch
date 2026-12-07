@@ -533,3 +533,8 @@ Dashboard focal watch renderer retains its phone-only disclaimer. Added reported
 ## 2026-12-07 — Batch 15 full polish/regression (in progress)
 
 Source audit reviewed AndroidManifest.xml, debug/release CI and tools/verify-release.sh. Existing identity io.github.batmancpu.watchcompanion, version 0.4.8/13, certificate pin, backup-confirmation gate, monotonic release code and permission allowlist are intact. ProtocolSafetyTest and WatchConnectionSafetyTest preserve endpoint and target safety. Fixed dashboard status layout to reflow on narrow available width and added semantic range info to the displayed battery bar. No version bump or key access. Device/TalkBack visual review unavailable. Exact run `47758588063` passed: tests, debug assemble, package/signature/alignment/privacy checks and artifact upload.
+
+
+## 2026-12-07 — Batch 16 signed release preflight (in progress)
+
+Confirmed latest public release v0.4.8 is non-draft/non-prerelease with direct APK, checksum and version-code assets; v0.4.9 tag does not exist, and no Actions run is active. Candidate bump is 0.4.9/code 14 (from 0.4.8/code 13). Prepared release notes. The release trigger is staged in two gates: first ordinary version-prep commit to run debug tests plus release unit tests/lint/assemble with publishing skipped; only after both exact workflows pass, a release-prefixed commit touching release.yml and the README release pointer will invoke signing/publication. Existing workflow verifies backup confirmation, pinned permanent certificate, package/SDK/alignment/permissions/checksum/version monotonicity and public release. No key or secret values read. Workflows pending.

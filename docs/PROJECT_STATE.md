@@ -410,3 +410,8 @@ The dashboard now reports connection, battery, and time-sync status as separate 
 ## 2026-12-07 — Batch 15 full polish/regression (in progress)
 
 Cross-batch audit confirmed the app manifest still contains only BLE and legacy-location permissions; no Internet, notification listener, contacts, SMS, or call-log access. The release verifier preserves the pinned certificate check, refuses a missing backup confirmation, enforces package/version/SDK/alignment, and rejects permissions outside the established watch-only allowlist. Protocol tests continue to restrict writes/observations to known endpoint allowlists, and connection tests cover ambiguous-target rejection and stale callbacks. Dashboard status strip now reflows below 380dp and exposes a valid battery gauge through accessibility range semantics. No signing/version mutation in this batch. Exact Android run `47758588063` passed (unit tests, debug APK assembly, package/signature/alignment/privacy checks, artifact upload); real device, TalkBack and screenshot checks unavailable.
+
+
+## 2026-12-07 — Batch 16 signed release preflight (in progress)
+
+Release candidate v0.4.9/code 14 prepared from verified v0.4.8/code 13. Package identity remains io.github.batmancpu.watchcompanion; permanent certificate is guarded by the existing release verifier, no key material was accessed or changed. Release notes cover Batches 1–15 and explicit physical verification limits. Version bump commit uses a non-release message to preflight both debug Android CI and signed-workflow build/lint without publishing. Final README release pointer and release-trigger commit are deferred until those exact preflight workflows pass. Release tests/workflows pending; do not claim publication.

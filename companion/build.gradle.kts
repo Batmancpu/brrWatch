@@ -10,9 +10,9 @@ android {
         applicationId = "io.github.batmancpu.watchcompanion"
         minSdk = 26
         targetSdk = 35
-        // v0.4.8: owner-approved Android brand identity.
-        versionCode = 13
-        versionName = "0.4.8"
+        // v0.4.9: Zenith phone-side implementation; package and signing identity unchanged.
+        versionCode = 14
+        versionName = "0.4.9"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

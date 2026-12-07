@@ -94,3 +94,8 @@ The shared watch renderer remains the dashboard focal point and is labeled as a 
 ### Batch 15 — responsive and accessibility regression
 
 Dashboard status reflows its connection/battery/time-sync summaries into two compact rows when available width is below 380dp. Valid battery graphics expose progress range semantics; text value remains visible. Shared glass renderer and other control families unchanged. No brrMusic source copied. Exact run `47758588063` passed; physical and TalkBack screenshot checks unavailable.
+
+
+### Batch 16 — v0.4.9 release candidate
+
+Release notes consolidate the phone-side Zenith work and retain the physical validation caveats. Candidate package/version is io.github.batmancpu.watchcompanion v0.4.9/code 14; the app's glass/watch/wallpaper rendering remains an Android phone UI and sends no wallpaper to the watch. Release preflight pending; no production asset published yet.
