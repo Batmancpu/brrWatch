@@ -509,3 +509,8 @@ Applied preset-connected material controls across action buttons, panels, switch
 | `8a8435698a22dd400ae993f129addadb96754fc2` | Android `47755354263` | completed | Invalid import for member `PointerInputChange.consume()` | `34f1e1f71e246b2cd6482d0ed89b9d6ff99320bb` | failed |
 | `34f1e1f71e246b2cd6482d0ed89b9d6ff99320bb` | Android `47755594501` | completed | none | — | success |
 
+
+
+## 2026-12-07 — Batch 12 floating header transitions
+
+Added a reduced-motion-aware crossfade for shared header titles, with single-line ellipsis at narrow widths, and extracted the existing scroll-edge opacity behavior into a pure bounded function with tests. The title is fully visible at rest/reduced motion and never fades below 0.84 alpha. Existing nested Settings BackHandler and saveable page scroll/edit states are retained. Exact CI pending. No system predictive-back gesture, emulator transition screenshot or physical scroll comparison.

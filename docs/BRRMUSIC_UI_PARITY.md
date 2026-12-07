@@ -74,3 +74,8 @@ The app-wide panel, primary/outline actions, switch, appearance segments, crop s
 ### Batch 11 — navigation drag and lens
 
 The dock now supports continuous pill following during drag, release-to-nearest-tab snap, cancellation, preserved tap semantics, spring settling and reduced-motion direct movement. Supplied bar geometry and indicator rest/lift values are bound; local backdrop refraction is disabled at rest per `restLens=false` and enabled during drag/settle with the supplied lift parameters. Navigation selection remains independent of BLE. Unit tests cover pointer-to-index mapping and clamped snap. Exact run `47755594501` passed after three compile repairs: missing imports/duplicate declaration, Density-scoped pixel conversion, and removal of an invalid member import. Physical gesture and screenshot checks remain unavailable.
+
+
+### Batch 12 — floating header and title motion
+
+Shared floating header now crossfades title destinations over 180ms (snaps with Reduce Motion), truncates long titles within its available width, and uses a tested bounded scroll fade. Back button and copy action keep 48dp targets; nested Settings continues through platform BackHandler and page-local saved state. No source code copied. CI pending; no visual or predictive-back device capture.

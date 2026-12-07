@@ -1,5 +1,6 @@
 package io.github.batmancpu.watchcompanion
 
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
@@ -8,6 +9,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.border
@@ -43,6 +45,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
 
@@ -434,10 +437,22 @@ internal fun PhoneFrostedHeader(title: String, subtitle: String?, scroll: Scroll
             }
         }
         GlassPanel(Modifier.weight(1f).graphicsLayer {
-            alpha = if (reduced) 1f else 1f - (scroll.value / 160.dp.toPx()).coerceIn(0f, 1f) * .16f
+            alpha = PhoneHeaderScrollPolicy.titleOpacity(scroll.value, 160.dp.toPx(), reduced)
         }) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp)) {
-                Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+                Crossfade(
+                    targetState = title,
+                    animationSpec = if (reduced) snap() else tween(durationMillis = 180),
+                    label = "phoneHeaderTitle"
+                ) { currentTitle ->
+                    Text(
+                        currentTitle,
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
                 subtitle?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant) }
             }
         }

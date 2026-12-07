@@ -149,3 +149,8 @@ Added minimum touch-target contract test. Existing unit tests plus app workflow 
 ### Batch 11 dock gesture
 
 `DockGesturePolicyTest` covers negative/overflow drag coordinates, intermediate position, nearest valid destination, ties, single-tab and empty-count handling. UI keeps tab selection semantics and delays navigation until gesture release; cancellation does not invoke selection. Exact run `47755594501` passed after three compile repairs; no device gesture capture.
+
+
+### Batch 12 header and back state
+
+`PhoneHeaderScrollPolicyTest` covers rest, midpoint, fade bound, overscroll and reduced motion. Shared header compiles with the existing BackHandler and SaveableStateProvider page scroll state. Workflow pending. System predictive-back, TalkBack during crossfade, narrow screen screenshot and device scroll checks were not performed.

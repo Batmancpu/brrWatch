@@ -390,3 +390,8 @@ Added horizontal drag-to-select across all four navigation destinations. Draggin
 ## 2026-12-07 — Batch 11 floating navigation dock verification
 
 Exact repair workflow `47755594501` SUCCESS; tests, debug assembly, signature/alignment, package/privacy checks and artifact upload passed. The three earlier compiler failures and each repair are captured in the workflow ledger. Dock interaction remains unverified on a live device/emulator.
+
+
+## 2026-12-07 — Batch 12 floating header transitions
+
+Shared header titles crossfade on destination/subpage changes with a short transition and reduced-motion snap. Long titles are single-line ellipsized to avoid colliding with back/copy controls. The scroll fade uses a pure bounded policy and remains fully visible under Reduce Motion. Existing BackHandler for nested Settings and SaveableStateProvider-backed destination scroll/edit state remain unchanged. Added scroll-alpha policy tests. Batch 12 CI pending; no emulator/system predictive-back or visual transition capture. Full page-body transition capture remains a visual check.
