@@ -163,4 +163,4 @@ Added minimum touch-target contract test. Existing unit tests plus app workflow 
 
 ### Batch 14 Dashboard/diagnostics
 
-`DashboardSummaryPolicyTest` verifies time-sync text for disabled/not-attempted, enabled/not-attempted, pending, ACK requiring manual display check, rejection, and unknown acceptance. Source review confirms the dashboard renderer disclaimer, only reported identity fields, separate connection/battery/time sync, current summary/local wallpaper labels, and synthetic preview UI has no phone or watch action path. Exact Actions pending. No hardware state or physical clock-display verification performed.
+`DashboardSummaryPolicyTest` verifies time-sync text for disabled/not-attempted, enabled/not-attempted, pending, ACK requiring manual display check, rejection, and unknown acceptance. Source review confirms the dashboard renderer disclaimer, only reported identity fields, separate connection/battery/time sync, current summary/local wallpaper labels, and synthetic preview UI has no phone or watch action path. Exact run `47757942809` passed. No hardware state or physical clock-display verification performed.
