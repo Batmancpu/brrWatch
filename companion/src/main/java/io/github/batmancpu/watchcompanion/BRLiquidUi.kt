@@ -21,6 +21,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
@@ -32,6 +33,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -41,6 +43,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import kotlin.math.roundToInt
 
 // Phone-only glass foundation. No device state, permissions or BLE dependencies.
 // Lightweight layered gradients work on API 26+ without a shader dependency.
@@ -117,51 +120,111 @@ internal fun GlassTabBar(items: List<String>, selectedIndex: Int, backdrop: Phon
     if (items.isEmpty()) return
     val colors = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(40.dp)
-        val bar = LocalZenithAppearance.current.bar
-    Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(start = bar.sideMargin.dp, end = bar.sideMargin.dp,
-        top = 8.dp, bottom = bar.bottomLift.dp), contentAlignment = Alignment.Center) {
+    val appearance = LocalZenithAppearance.current
+    val bar = appearance.bar
+    val indicator = appearance.indicator
+    val reduced = LocalPhoneReducedMotion.current
+    val currentOnSelect = androidx.compose.runtime.rememberUpdatedState(onSelect)
+    var dragging by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    var selectionInMotion by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    var dragPosition by androidx.compose.runtime.remember(items.size) {
+        androidx.compose.runtime.mutableFloatStateOf(selectedIndex.coerceIn(0, items.lastIndex).toFloat())
+    }
+    Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(
+        start = bar.sideMargin.dp,
+        end = bar.sideMargin.dp,
+        top = 8.dp,
+        bottom = bar.bottomLift.dp
+    ), contentAlignment = Alignment.Center) {
         BoxWithConstraints(
-            Modifier.widthIn(max = 580.dp).fillMaxWidth().shadow(6.dp, shape, clip = false).clip(shape).samplePhoneBackdrop(backdrop).background(
-                Brush.verticalGradient(listOf(
+            Modifier.widthIn(max = 580.dp).fillMaxWidth()
+                .shadow(6.dp, shape, clip = false).clip(shape)
+                .samplePhoneBackdrop(backdrop, indicatorLift = dragging || selectionInMotion)
+                .background(Brush.verticalGradient(listOf(
                     colors.surface.copy(alpha = if (backdrop != null) .70f else 1f),
                     colors.surfaceVariant.copy(alpha = if (backdrop != null) .56f else .96f)
-                ))
-            ) .border(1.dp, Brush.verticalGradient(listOf(colors.outline.copy(alpha = .70f), colors.outline.copy(alpha = .24f))), shape).padding(bar.tabPadding.dp)
+                )))
+                .border(1.dp, Brush.verticalGradient(listOf(colors.outline.copy(alpha = .70f), colors.outline.copy(alpha = .24f))), shape)
+                .padding(bar.tabPadding.dp)
         ) {
             val width = maxWidth / items.size
-            val reduced = LocalPhoneReducedMotion.current
-            val targetOffset = width * selectedIndex.coerceIn(0, items.lastIndex)
+            val density = androidx.compose.ui.platform.LocalDensity.current
+            val tabWidthPx = with(density) { width.toPx() }
+            val targetIndex = selectedIndex.coerceIn(0, items.lastIndex)
+            val targetOffset = width * targetIndex
             val offset by animateDpAsState(
                 targetValue = targetOffset,
                 animationSpec = if (reduced) snap() else spring(dampingRatio = .62f, stiffness = 320f),
-                label = "phoneTabSelection"
+                label = "phoneTabSelection",
+                finishedListener = { selectionInMotion = false }
             )
-            Box(Modifier.matchParentSize()) {
-                Box(Modifier.offset { androidx.compose.ui.unit.IntOffset(offset.roundToPx(), 0) }.width(width).fillMaxHeight()
-                    .graphicsLayer {
-                        val stretch = if (reduced) 0f else (kotlin.math.abs((targetOffset - offset).value) / width.value.coerceAtLeast(1f)).coerceIn(0f, 1f)
-                        scaleX = 1f + stretch * .16f
-                        scaleY = 1f - stretch * .08f
-                    }
-                     .padding(bar.pillInset.dp).clip(shape).background(Brush.verticalGradient(listOf(colors.primaryContainer, colors.primaryContainer.copy(alpha = .68f))))
-                    .border(1.dp, Brush.verticalGradient(listOf(colors.primary.copy(alpha = .48f), colors.primary.copy(alpha = .13f))), shape))
+            androidx.compose.runtime.LaunchedEffect(targetIndex, dragging) {
+                if (!dragging) {
+                    dragPosition = targetIndex.toFloat()
+                    selectionInMotion = !reduced && kotlin.math.abs((targetOffset - offset).value) > .1f
+                }
             }
-            Row(Modifier.fillMaxWidth().selectableGroup()) {
+            val travelling = dragging || kotlin.math.abs((targetOffset - offset).value) > .1f
+            val indicatorLift = dragging || travelling
+            // The source preset has no refraction at rest; the raised selection
+            // requests the exact lift refraction values while dragging/settling.
+            Box(Modifier.matchParentSize()) {
+                val drawnX = if (dragging) (dragPosition * tabWidthPx).roundToInt() else offset.roundToPx()
+                Box(Modifier.offset { androidx.compose.ui.unit.IntOffset(drawnX, 0) }
+                    .width(width).fillMaxHeight()
+                    .graphicsLayer {
+                        val travel = if (dragging) kotlin.math.abs(dragPosition - targetIndex).coerceAtMost(1f)
+                            else (kotlin.math.abs((targetOffset - offset).value) / width.value.coerceAtLeast(1f)).coerceIn(0f, 1f)
+                        val squash = indicator.squash.coerceIn(0f, 2.5f)
+                        scaleX = 1f + travel * .08f * squash
+                        scaleY = 1f - travel * .04f * squash
+                        translationY = -indicator.lift.coerceIn(0f, 12f) * travel
+                    }
+                    .padding(bar.pillInset.dp).clip(shape)
+                    .background(Brush.verticalGradient(listOf(
+                        androidx.compose.ui.graphics.lerp(colors.primaryContainer, Color.White,
+                            (indicator.brightness - 1f).coerceIn(0f, .08f)),
+                        colors.primaryContainer.copy(alpha = (.68f * indicator.fill).coerceIn(0f, 1f))
+                    )))
+                    .border(1.dp, colors.primary.copy(
+                        alpha = (indicator.rim * if (indicatorLift) .48f else .18f).coerceIn(0f, 1f)
+                    ), shape))
+            }
+            val gestureModifier = Modifier.pointerInput(items.size, tabWidthPx) {
+                androidx.compose.foundation.gestures.detectDragGestures(
+                    onDragStart = { position ->
+                        dragging = true
+                        dragPosition = DockGesturePolicy.indexAt(position.x, tabWidthPx, items.size)
+                    },
+                    onDragEnd = {
+                        val next = DockGesturePolicy.snapIndex(dragPosition, items.size)
+                        dragging = false
+                        currentOnSelect.value(next)
+                    },
+                    onDragCancel = { dragging = false },
+                    onDrag = { change, amount ->
+                        change.consume()
+                        dragPosition = (dragPosition + amount.x / tabWidthPx.coerceAtLeast(1f))
+                            .coerceIn(0f, items.lastIndex.toFloat())
+                    }
+                )
+            }
+            Row(gestureModifier.fillMaxWidth().selectableGroup()) {
                 items.forEachIndexed { index, title ->
                     val interactions = remember { MutableInteractionSource() }
-                    val tint = if (index == selectedIndex) colors.onPrimaryContainer else colors.onSurfaceVariant
+                    val tint = if (index == targetIndex) colors.onPrimaryContainer else colors.onSurfaceVariant
                     Column(
                         Modifier.weight(1f).heightIn(min = 58.dp).elasticPress(interactions)
                             .clip(shape)
-                            .selectable(selected = index == selectedIndex, role = Role.Tab,
+                            .selectable(selected = index == targetIndex, role = Role.Tab,
                                 interactionSource = interactions, indication = null, onClick = { onSelect(index) })
                             .padding(horizontal = 2.dp, vertical = 7.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically)
+                        verticalArrangement = Arrangement.spacedBy(bar.labelGap.dp, Alignment.CenterVertically)
                     ) {
                         PhoneTabIcon(index, tint, bar.tabIconSize.dp)
                         Text(title, style = MaterialTheme.typography.labelSmall,
-                            fontWeight = if (index == selectedIndex) FontWeight.SemiBold else FontWeight.Normal,
+                            fontWeight = if (index == targetIndex) FontWeight.SemiBold else FontWeight.Normal,
                             color = tint, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                     }
                 }
@@ -170,6 +233,7 @@ internal fun GlassTabBar(items: List<String>, selectedIndex: Int, backdrop: Phon
     }
 }
 
+internal data class PhoneSettingsEntry
 internal data class PhoneSettingsEntry(val id: String, val title: String, val subtitle: String, val group: String, val keywords: String) {
     fun matches(query: String): Boolean = query.trim().split(Regex("\\s+")).all {
         "$title $subtitle $group $keywords".contains(it, ignoreCase = true)

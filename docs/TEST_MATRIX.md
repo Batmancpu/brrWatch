@@ -143,4 +143,9 @@ Tests validate blank/unset goals, exact km-to-meter conversion, and rejection of
 
 ### Batch 10 glass/control checks
 
-Added minimum touch-target contract test. Existing unit tests plus app workflow will compile/test custom controls, validate manifest/package and upload debug APK. Static source review covers API-tier gating, local-only display-layer use, preset effect inputs, switch role/enabled semantics, and Reduced Motion path. CI pending; no visual/emulator reference comparison or interaction test claimed.
+Added minimum touch-target contract test. Existing unit tests plus app workflow will compile/test custom controls, validate manifest/package and upload debug APK. Static source review covers API-tier gating, local-only display-layer use, preset effect inputs, switch role/enabled semantics, and Reduced Motion path. Exact Actions run `47753925157` passed; no visual/emulator reference comparison or interaction test claimed.
+
+
+### Batch 11 dock gesture
+
+`DockGesturePolicyTest` covers negative/overflow drag coordinates, intermediate position, nearest valid destination, ties, single-tab and empty-count handling. UI keeps tab selection semantics and delays navigation until gesture release; cancellation does not invoke selection. CI pending. No device gesture capture.

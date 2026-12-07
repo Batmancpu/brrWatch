@@ -462,4 +462,9 @@ Batch 8 commit `4172b481f53a88a4ab77d493e0497164e089a117`; exact run `4775152021
 
 ## Current execution handoff — Batch 10 (2026-12-07)
 
-Batch 9 source `46b11bc8dbc8c623489d7cbc3602b1013c39af00` passed exact run `47752689468` (tests, debug assemble, signature/alignment, package/privacy checks, artifact). Batch 10 updates shared glass materials and controls with API 26–30 fallback, API31–32 blur, API33+ lens, local rendering only, reduced-motion/high-performance gates, and 48dp control contract test. Batch10 run pending. Continue with Batch 11 only after exact workflow terminal success; repair any failing step and commit repair.
+Batch 9 source `46b11bc8dbc8c623489d7cbc3602b1013c39af00` passed exact run `47752689468` (tests, debug assemble, signature/alignment, package/privacy checks, artifact). Batch 10 updates shared glass materials and controls with API 26–30 fallback, API31–32 blur, API33+ lens, local rendering only, reduced-motion/high-performance gates, and 48dp control contract test. Batch 10 exact run `47753925157` completed SUCCESS. Start Batch 11, poll the exact run to terminal and repair any failing step before Batch 12.
+
+
+## Current execution handoff — Batch 11 (2026-12-07)
+
+Batch 10 commit `4b74f6685a13a5fbbc4354a7d2ce7c8e9f975189`; exact run `47753925157` SUCCESS. Batch 11 adds drag across four tabs, continuous pill movement, release snap, cancellation, preserved tap and navigation isolation, exact dock geometry/indicator mapping, and policy tests. Commit against current main, poll exact Android workflow through terminal, inspect full steps/logs and repair if needed. Batch 12 begins only after success.

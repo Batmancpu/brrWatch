@@ -61,7 +61,7 @@ internal fun Modifier.capturePhoneBackdrop(backdrop: PhoneBackdrop?, base: Color
         }
 }
 
-internal fun Modifier.samplePhoneBackdrop(backdrop: PhoneBackdrop?): Modifier {
+internal fun Modifier.samplePhoneBackdrop(backdrop: PhoneBackdrop?, indicatorLift: Boolean = false): Modifier {
     if (backdrop == null) return this
     return composed {
         val preset = LocalZenithAppearance.current
@@ -70,20 +70,24 @@ internal fun Modifier.samplePhoneBackdrop(backdrop: PhoneBackdrop?): Modifier {
         Modifier.onGloballyPositioned { origin = it.positionInRoot() }.drawWithCache {
             val quality = (preset.custom.quality * (if (preset.highPerformanceMode) .45f else 1f))
                 .coerceIn(.2f, 1f)
-            val baseRadius = (12.dp.toPx() * quality * preset.custom.blur.coerceIn(0f, 2f))
+            val baseRadius = (12.dp.toPx() * quality * preset.custom.blur.coerceIn(0f, 2f) * preset.indicator.blur.coerceIn(0f, 2f))
                 .coerceIn(.5f, 24f)
             val radius = if (preset.frostedGlass) baseRadius * 1.4f else baseRadius
+            val indicator = preset.indicator
+            val refraction = if (indicatorLift) indicator.liftRefraction else indicator.restRefraction
+            val refractionWidth = if (indicatorLift) indicator.liftRefractionWidth else indicator.restRefractionWidth
+            val indicatorAllowsLens = if (indicatorLift) refraction > 0f else indicator.restLens && refraction > 0f
             val lensEnabled = Build.VERSION.SDK_INT >= 33 && preset.liquidGlass && !preset.frostedGlass &&
-                !preset.reduceDynamicBlur && !preset.highPerformanceMode
+                !preset.reduceDynamicBlur && !preset.highPerformanceMode && indicatorAllowsLens
             val effect = if (lensEnabled && size.width > 1f && size.height > 1f) {
                 runCatching {
                     lensEffect(
                         size.width,
                         size.height,
                         radius,
-                        3.dp.toPx() * quality * preset.custom.refraction.coerceIn(0f, 2f),
-                        preset.custom.refractionWidth.coerceIn(.1f, 1.5f),
-                        (preset.custom.saturation * if (preset.frostedGlass) 1.15f else 1f).coerceIn(0f, 2f)
+                        3.dp.toPx() * quality * refraction.coerceIn(0f, 2f),
+                        refractionWidth.coerceIn(.1f, 1.5f),
+                        indicator.saturation.coerceIn(0f, 2f)
                     )
                 }.getOrNull()
             } else null

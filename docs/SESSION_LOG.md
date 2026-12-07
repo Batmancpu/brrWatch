@@ -483,4 +483,25 @@ Added private phone-only goals for steps, km distance and kcal energy. Goal edit
 
 ## 2026-12-07 — Batch 10 glass material and component parity
 
-Applied preset-connected material controls across action buttons, panels, switches, appearance segments, crop slider cards and dock sample. Shared surfaces use tint/rim/shadow; the dock's local background sample uses sanitized quality/blur/refraction/width/saturation fields with bounded API33 lens. Switch keeps proper toggle semantics, disabled state, 48dp height, and reduced-motion snap. API26–30 fallback remains gradients; API31–32 blur; API33+ lens+blur. Dynamic blur and high-performance disable capture. Added a 48dp contract test. No new dependencies, permissions, BLE behavior, network, or source code copied from GPL project. Actions pending. No physical/emulator visual or interaction comparison; this batch is not claimed as fully source-identical.
+Applied preset-connected material controls across action buttons, panels, switches, appearance segments, crop slider cards and dock sample. Shared surfaces use tint/rim/shadow; the dock's local background sample uses sanitized quality/blur/refraction/width/saturation fields with bounded API33 lens. Switch keeps proper toggle semantics, disabled state, 48dp height, and reduced-motion snap. API26–30 fallback remains gradients; API31–32 blur; API33+ lens+blur. Dynamic blur and high-performance disable capture. Added a 48dp contract test. No new dependencies, permissions, BLE behavior, network, or source code copied from GPL project. Exact Actions run `47753925157` completed SUCCESS: tests, debug assembly, signature/alignment, package/privacy checks, artifact upload. No physical/emulator visual or interaction comparison; this batch is not claimed as fully source-identical.
+
+
+## 2026-12-07 — Batch 11 floating navigation dock
+
+`GlassTabBar` retains four accessible selectable tabs and adds row-wide horizontal drag selection. Pill follows the finger without navigating until release; release snaps to the nearest bounded item, cancel settles back, and taps/rapid changes retain spring motion. Preset geometry and indicator parameters are applied. The dock samples only the app-owned local drawing layer; no BLE operation is called by selection. `DockGesturePolicyTest` covers bounds, nearest-index snap and degenerate cases. CI pending; no emulator or physical gesture/lens comparison.
+
+### Workflow ledger
+
+| Commit SHA | Workflow / run | State | Failure / repair | Final result |
+|---|---|---|---|---|
+| `7c6e33c863790c0c1eddfa831a1eb855f462e836` | Android `47678029934` | completed | One test misread Compose Color packing; fixed in `1099fbf1069f8af98d43803da7b0f09fb3df811d` | failed (test only) |
+| `1099fbf1069f8af98d43803da7b0f09fb3df811d` | Android `47678268713` | completed | none | success |
+| `4852fc5582c1076ce88eeae2959da1d703dcde26` | Android `47678841310` | completed | none | success |
+| `8d9303f38dcd028c89a4987d20bdc4f74031cee5` | Android `47679142638` | completed | none | success |
+| `6f07b1ba3249890d1d0a13f226e5597603bbac42` | Android `47679452401` | completed | none | success |
+| `8a346a686c3aa49f83169c28c8aa9fe5311f6999` | Android `47679882344` | completed | none | success |
+| `aaa45d0371e29d7c06a03b67bb45289374625a73` | Android `47750732203` | completed | none | success |
+| `4172b481f53a88a4ab77d493e0497164e089a117` | Android `47751520213` | completed | none | success |
+| `46b11bc8dbc8c623489d7cbc3602b1013c39af00` | Android `47752689468` | completed | none | success |
+| `4b74f6685a13a5fbbc4354a7d2ce7c8e9f975189` | Android `47753925157` | completed | none | success |
+| Batch 11 commit | Android | pending | — | pending |
