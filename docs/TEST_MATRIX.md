@@ -153,4 +153,4 @@ Added minimum touch-target contract test. Existing unit tests plus app workflow 
 
 ### Batch 12 header and back state
 
-`PhoneHeaderScrollPolicyTest` covers rest, midpoint, fade bound, overscroll and reduced motion. Shared header compiles with the existing BackHandler and SaveableStateProvider page scroll state. Workflow pending. System predictive-back, TalkBack during crossfade, narrow screen screenshot and device scroll checks were not performed.
+`PhoneHeaderScrollPolicyTest` covers rest, midpoint, fade bound, overscroll and reduced motion. Shared header compiles with the existing BackHandler and SaveableStateProvider page scroll state. Exact run `47756429116` passed. System predictive-back, TalkBack during crossfade, narrow screen screenshot and device scroll checks were not performed.

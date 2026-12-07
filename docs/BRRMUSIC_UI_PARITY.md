@@ -78,4 +78,4 @@ The dock now supports continuous pill following during drag, release-to-nearest-
 
 ### Batch 12 — floating header and title motion
 
-Shared floating header now crossfades title destinations over 180ms (snaps with Reduce Motion), truncates long titles within its available width, and uses a tested bounded scroll fade. Back button and copy action keep 48dp targets; nested Settings continues through platform BackHandler and page-local saved state. No source code copied. CI pending; no visual or predictive-back device capture.
+Shared floating header now crossfades title destinations over 180ms (snaps with Reduce Motion), truncates long titles within its available width, and uses a tested bounded scroll fade. Back button and copy action keep 48dp targets; nested Settings continues through platform BackHandler and page-local saved state. No source code copied. Exact run `47756429116` passed; no visual or predictive-back device capture.

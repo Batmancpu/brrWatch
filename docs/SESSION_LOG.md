@@ -508,9 +508,10 @@ Applied preset-connected material controls across action buttons, panels, switch
 | `7081c6ebb5804ab854e604d406be8ec1dbeaf95d` | Android `47755066824` | completed | `Dp.roundToPx()` outside Density | `8a8435698a22dd400ae993f129addadb96754fc2` | failed |
 | `8a8435698a22dd400ae993f129addadb96754fc2` | Android `47755354263` | completed | Invalid import for member `PointerInputChange.consume()` | `34f1e1f71e246b2cd6482d0ed89b9d6ff99320bb` | failed |
 | `34f1e1f71e246b2cd6482d0ed89b9d6ff99320bb` | Android `47755594501` | completed | none | — | success |
+| `8e9a28c8699363dcb3fed45bdbee70be32adbca9` | Android `47756429116` | completed | none | — | success |
 
 
 
 ## 2026-12-07 — Batch 12 floating header transitions
 
-Added a reduced-motion-aware crossfade for shared header titles, with single-line ellipsis at narrow widths, and extracted the existing scroll-edge opacity behavior into a pure bounded function with tests. The title is fully visible at rest/reduced motion and never fades below 0.84 alpha. Existing nested Settings BackHandler and saveable page scroll/edit states are retained. Exact CI pending. No system predictive-back gesture, emulator transition screenshot or physical scroll comparison.
+Added a reduced-motion-aware crossfade for shared header titles, with single-line ellipsis at narrow widths, and extracted the existing scroll-edge opacity behavior into a pure bounded function with tests. The title is fully visible at rest/reduced motion and never fades below 0.84 alpha. Existing nested Settings BackHandler and saveable page scroll/edit states are retained. Exact run `47756429116` passed (unit tests, debug assembly, signature/alignment/package/privacy checks and artifact upload). No system predictive-back gesture, emulator transition screenshot or physical scroll comparison.
