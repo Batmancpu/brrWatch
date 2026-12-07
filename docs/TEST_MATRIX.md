@@ -129,3 +129,8 @@ The parser's public unit test now generates a synthetic frame instead of embeddi
 ### Batch 7 ring math
 
 Added unit coverage for null/invalid inputs, zero/partial/full progress, exact over-goal percentage with bounded rendering, and `Long.MAX_VALUE` overflow safety. The UI remains track-only while goals are unset. Exact Actions run `47750732203` passed; this does not constitute device rendering or decoded-value validation.
+
+
+### Batch 8 animation policy
+
+Policy tests cover fresh-session stagger, later unstaggered retarget, Reduce Motion zero-duration behavior, and delay bounds. Composition lifecycle saves per-ring progress and starts no effects when values are stable. CI pending. No emulator/device motion capture.

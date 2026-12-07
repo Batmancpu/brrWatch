@@ -56,6 +56,7 @@ class CompanionActivity : ComponentActivity() {
     private lateinit var client: WatchBleClient
     private var targets by mutableStateOf<List<WatchTarget>>(emptyList())
     private var watch by mutableStateOf(WatchState())
+    private var activitySessionId by mutableLongStateOf(android.os.SystemClock.elapsedRealtime())
     private var includeWatchPayloads by mutableStateOf(false)
     private var status by mutableStateOf("Ready. Watch operations require verified, deliberate actions.")
     private val messages = mutableStateListOf<String>()
@@ -145,7 +146,10 @@ class CompanionActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        client = WatchBleClient(this, { targets = it }, { watch = it }, ::note)
+        client = WatchBleClient(this, { targets = it }, { next ->
+            if ((watch.connection == "Connected") != (next.connection == "Connected")) activitySessionId++
+            watch = next
+        }, ::note)
         watch = client.snapshot()
         appearance = PhoneAppearance.values().firstOrNull {
             it.name == appearancePrefs.getString("theme", null)
@@ -562,7 +566,9 @@ class CompanionActivity : ComponentActivity() {
             ActivityRings(
                 steps = summary?.steps?.toLong(),
                 distanceMeters = summary?.distanceMeters,
-                calories = summary?.calories?.toLong()
+                calories = summary?.calories?.toLong(),
+                sessionKey = activitySessionId.toString(),
+                reduceMotion = reducedMotion
             )
             Text("Outer: steps · middle: energy · inner: distance. Rings show track only until local phone goals are configured.",
                 style = MaterialTheme.typography.bodySmall)

@@ -469,3 +469,8 @@ Run `47678029934` for source `7c6e33c863790c0c1eddfa831a1eb855f462e836` failed i
 **Batch 6 CI:** commit `8a346a686c3aa49f83169c28c8aa9fe5311f6999`; exact run `47679882344` SUCCESS. Unit tests, debug APK assembly, signature/alignment and package/privacy checks, artifact upload and cleanup passed.
 
 **Batch 7:** Added an accessible 3-ring activity display bound to the current-connection daily summary (steps, energy, distance). With no configured phone goals, rings intentionally render as tracks only; missing watch values remain missing and do not become zero. Added pure progress math tests for absent/invalid values, partial/full, over-goal, bounds and `Long.MAX_VALUE` overflow safety. No watch request, BLE code, retained storage, or permission changed. Exact Actions run `47750732203` completed SUCCESS. Tests, debug assembly, signature/alignment, metadata/privacy checks, and artifact upload passed. No device screenshot / visual or protocol acceptance claimed.
+
+
+## 2026-12-07 — Batch 8 activity animation lifecycle
+
+Implemented first-valid-data ring entrance at 100/160/220ms stagger with a 1,300ms settle, short unstaggered retargeting for subsequent readings, saveable per-ring displayed fraction, and reduced-motion snap. Keying by connection/read-attempt session clears previous display state at a fresh read session. No idle loop. Added policy tests. CI pending; no physical animation timing or frame capture claimed.

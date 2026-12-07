@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -47,6 +49,45 @@ internal object ActivityRingMath {
     }
 }
 
+@Composable
+private fun rememberAnimatedRingProgress(
+    target: Float?,
+    sessionKey: String,
+    entranceDelayMs: Int,
+    reduceMotion: Boolean
+): Float {
+    var displayed by androidx.compose.runtime.saveable.rememberSaveable(sessionKey) {
+        androidx.compose.runtime.mutableFloatStateOf(0f)
+    }
+    var hasAnimatedValidData by androidx.compose.runtime.saveable.rememberSaveable(sessionKey) {
+        androidx.compose.runtime.mutableStateOf(false)
+    }
+    androidx.compose.runtime.LaunchedEffect(target, reduceMotion) {
+        if (target == null) {
+            if (!hasAnimatedValidData) displayed = 0f
+        } else {
+            val plan = ActivityRingAnimationPolicy.plan(
+                hasAnimatedValidData = hasAnimatedValidData,
+                reduceMotion = reduceMotion,
+                entranceDelayMs = entranceDelayMs
+            )
+            hasAnimatedValidData = true
+            if (plan.durationMillis == 0 || kotlin.math.abs(displayed - target) < 0.0001f) {
+                displayed = target
+            } else {
+                androidx.compose.animation.core.Animatable(displayed).animateTo(
+                    targetValue = target,
+                    animationSpec = androidx.compose.animation.core.tween(
+                        durationMillis = plan.durationMillis,
+                        delayMillis = plan.delayMillis
+                    )
+                ) { displayed = value }
+            }
+        }
+    }
+    return displayed
+}
+
 private data class ActivityRingLayer(
     val label: String,
     val valueDescription: String,
@@ -61,6 +102,8 @@ internal fun ActivityRings(
     steps: Long?,
     distanceMeters: Long?,
     calories: Long?,
+    sessionKey: String,
+    reduceMotion: Boolean,
     stepGoal: Long? = null,
     distanceGoalMeters: Long? = null,
     calorieGoal: Long? = null
@@ -81,6 +124,9 @@ internal fun ActivityRings(
     val stepProgress = ActivityRingMath.progress(steps, stepGoal)
     val energyProgress = ActivityRingMath.progress(calories, calorieGoal)
     val distanceProgress = ActivityRingMath.progress(distanceMeters, distanceGoalMeters)
+    val visibleStepProgress = rememberAnimatedRingProgress(stepProgress?.fraction, sessionKey + ":steps", 100, reduceMotion)
+    val visibleEnergyProgress = rememberAnimatedRingProgress(energyProgress?.fraction, sessionKey + ":energy", 160, reduceMotion)
+    val visibleDistanceProgress = rememberAnimatedRingProgress(distanceProgress?.fraction, sessionKey + ":distance", 220, reduceMotion)
     val description = listOf(
         "Outer ring, steps: " + ringStatus(stepText, stepGoal, stepProgress),
         "Middle ring, energy: " + ringStatus(calorieText, calorieGoal, energyProgress),
@@ -89,17 +135,17 @@ internal fun ActivityRings(
     val layers = listOf(
         ActivityRingLayer(
             label = "Steps", valueDescription = stepText, radiusDp = 116f,
-            progress = stepProgress, track = Color(0xFF40101D),
+            progress = stepProgress?.copy(fraction = visibleStepProgress), track = Color(0xFF40101D),
             colors = listOf(Color(0xFFFF375F), Color(0xFFFF1654), Color(0xFFFF0038))
         ),
         ActivityRingLayer(
             label = "Energy", valueDescription = calorieText, radiusDp = 84f,
-            progress = energyProgress, track = Color(0xFF293B09),
+            progress = energyProgress?.copy(fraction = visibleEnergyProgress), track = Color(0xFF293B09),
             colors = listOf(Color(0xFFD4FF00), Color(0xFFA8FF00), Color(0xFF70E800))
         ),
         ActivityRingLayer(
             label = "Distance", valueDescription = distance, radiusDp = 52f,
-            progress = distanceProgress, track = Color(0xFF073638),
+            progress = distanceProgress?.copy(fraction = visibleDistanceProgress), track = Color(0xFF073638),
             colors = listOf(Color(0xFF00E5D4), Color(0xFF00D6E7), Color(0xFF00B8D4))
         )
     )

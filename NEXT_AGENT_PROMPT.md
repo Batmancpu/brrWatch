@@ -448,3 +448,8 @@ Source 42b28c1fa21d25b1b0c38d0e7fd336116cb7f824; debug run 47305100695 and signe
 ## Active implementation handoff — 2026-12-07
 
 Continue the authorized Zenith master implementation sequentially on `main`, exact parent only. Last verified source commit is `8a346a686c3aa49f83169c28c8aa9fe5311f6999` (Batch 6, run `47679882344` SUCCESS). Batch 7 activity rings are committed as `aaa45d0371e29d7c06a03b67bb45289374625a73`; exact Android run `47750732203` SUCCESS. Accessible rings bind only current-connection summary and remain track-only with unset goals. Start Batch 8 next, poll each exact Actions run through terminal state, inspect failures, repair and rerun before progressing. Keep updating this handoff, PROJECT_STATE, SESSION_LOG, BRRMUSIC_UI_PARITY and TEST_MATRIX for each substantive batch. Batches 8–16 and the single public, non-prerelease, permanently signed release are still outstanding. Never rotate signing identity or add unsafe/unverified watch operations. No phone/watch visual or protocol acceptance may be claimed without actual device evidence.
+
+
+## Current execution handoff — Batch 8 (2026-12-07)
+
+Batch 7 commit `aaa45d0371e29d7c06a03b67bb45289374625a73` passed exact run `47750732203`; docs verification commit `f69437c0d1dd650ca5e54a8c1f065476bf849c35` records that result. Batch 8 adds staggered first-data entrance, saveable progress, unstaggered retargeting, and Reduce Motion snapping. Commit this against exact current `main`, poll every run to terminal, inspect/repair failures, and then continue with Batch 9. Batch 8 workflow pending at this handoff.

@@ -54,3 +54,8 @@ Updated `WatchFacePreview.kt:PremiumWatchRenderer` with low-contrast case rim re
 ### Batch 7 — activity rings
 
 `ActivityRings.kt` draws the directive-sized concentric rings and provides merged metric/status semantics. `CompanionActivity.HealthTab` binds only existing provisional daily values. Until local phone-only goals are implemented, progress is deliberately not inferred; the visible tracks and copy explain that state. Math is isolated and covered by `ActivityRingMathTest.kt`, including extreme integer values. No brrMusic code/assets/dependencies or watch writes were introduced. Exact Actions run `47750732203` passed. On-device appearance remains unverified.
+
+
+### Batch 8 — activity ring motion
+
+Fresh valid readings animate once with prescribed 100/160/220ms stagger and 1,300ms settle. New targets retarget from current progress without repeating entrance delays. Per-ring visible fractions are saveable across navigation and reset per connection/read session. Reduce Motion snaps to target. No repeated idle animation; physical frame capture and timing remain unverified. Batch 7 run `47750732203` passed.
