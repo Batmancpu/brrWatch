@@ -488,7 +488,7 @@ Applied preset-connected material controls across action buttons, panels, switch
 
 ## 2026-12-07 — Batch 11 floating navigation dock
 
-`GlassTabBar` retains four accessible selectable tabs and adds row-wide horizontal drag selection. Pill follows the finger without navigating until release; release snaps to the nearest bounded item, cancel settles back, and taps/rapid changes retain spring motion. Preset geometry and indicator parameters are applied. The dock samples only the app-owned local drawing layer; no BLE operation is called by selection. `DockGesturePolicyTest` covers bounds, nearest-index snap and degenerate cases. Run `47754761146` failed at Kotlin compilation. The first errors were missing gesture/consume/roundToPx imports and a duplicate settings-entry declaration; all downstream settings errors stemmed from the duplicate. A repair commit follows. No emulator or physical gesture/lens comparison.
+`GlassTabBar` retains four accessible selectable tabs and adds row-wide horizontal drag selection. Pill follows the finger without navigating until release; release snaps to the nearest bounded item, cancel settles back, and taps/rapid changes retain spring motion. Preset geometry and indicator parameters are applied. The dock samples only the app-owned local drawing layer; no BLE operation is called by selection. `DockGesturePolicyTest` covers bounds, nearest-index snap and degenerate cases. Run `47754761146` failed at Kotlin compilation. The first errors were missing gesture/consume/roundToPx imports and a duplicate settings-entry declaration; all downstream settings errors stemmed from the duplicate. Repair commit `7081c6ebb5804ab854e604d406be8ec1dbeaf95d`, run `47755066824`, removed these errors but exposed one remaining `Dp.roundToPx()` scope error. The next repair computes the pixel offset in the available `Density` receiver. No emulator or physical gesture/lens comparison.
 
 ### Workflow ledger
 
@@ -504,4 +504,4 @@ Applied preset-connected material controls across action buttons, panels, switch
 | `4172b481f53a88a4ab77d493e0497164e089a117` | Android `47751520213` | completed | none | success |
 | `46b11bc8dbc8c623489d7cbc3602b1013c39af00` | Android `47752689468` | completed | none | success |
 | `4b74f6685a13a5fbbc4354a7d2ce7c8e9f975189` | Android `47753925157` | completed | none | success |
-| Batch 11 commit | Android | pending | — | pending |
+| `c7dc6d543981dab19777c0003841914dd15905e4` | Android `47754761146` | completed | missing gesture/unit imports; duplicate settings-entry declaration | `7081c6ebb5804ab854e604d406be8ec1dbeaf95d` | failed |\n| current repair commit | Android | pending | density conversion fix | — | pending |

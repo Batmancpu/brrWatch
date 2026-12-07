@@ -35,7 +35,6 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.consume
-import androidx.compose.ui.unit.roundToPx
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.geometry.Offset
@@ -161,6 +160,7 @@ internal fun GlassTabBar(items: List<String>, selectedIndex: Int, backdrop: Phon
                 label = "phoneTabSelection",
                 finishedListener = { selectionInMotion = false }
             )
+            val animatedOffsetPx = with(density) { offset.toPx() }
             androidx.compose.runtime.LaunchedEffect(targetIndex, dragging) {
                 if (!dragging) {
                     dragPosition = targetIndex.toFloat()
@@ -172,7 +172,7 @@ internal fun GlassTabBar(items: List<String>, selectedIndex: Int, backdrop: Phon
             // The source preset has no refraction at rest; the raised selection
             // requests the exact lift refraction values while dragging/settling.
             Box(Modifier.matchParentSize()) {
-                val drawnX = if (dragging) (dragPosition * tabWidthPx).roundToInt() else offset.roundToPx()
+                val drawnX = if (dragging) (dragPosition * tabWidthPx).roundToInt() else animatedOffsetPx.roundToInt()
                 Box(Modifier.offset { androidx.compose.ui.unit.IntOffset(drawnX, 0) }
                     .width(width).fillMaxHeight()
                     .graphicsLayer {
