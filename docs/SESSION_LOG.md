@@ -521,3 +521,8 @@ Added a reduced-motion-aware crossfade for shared header titles, with single-lin
 ## 2026-12-07 — Batch 13 Settings/contextual UI (in progress)
 
 Settings audit found grouped, multi-token search and persistent appearance toggles already present. Changes add a searchable Activity goals/readings entry routed to the existing Health screen, an accessible empty-search recovery action, and a confirmation dialog to reset only app appearance preferences. The reset preserves saved activity goals and all watch state. Added activity entry ring icon and tests for group/capability search. No new permissions or protocol operations. Exact run `47757208551` passed: tests, debug assembly, signature/alignment/package/privacy checks and artifact upload.
+
+
+## 2026-12-07 — Batch 14 Dashboard/diagnostics (in progress)
+
+Dashboard focal watch renderer retains its phone-only disclaimer. Added reported model and firmware when connected, independent time-sync summary alongside connection and battery, and truthful Health/current-local-wallpaper card descriptions. Time-sync summary policy avoids treating GATT write or ACK as proof that the watch clock is correct. Diagnostics gains explicit static local-only synthetic notification/call previews; no phone notification/call permissions, external intents, or BLE calls were added for previews. `DashboardSummaryPolicyTest` covers pending, disabled/not-run, awaiting, acknowledged-but-verify, rejection and unknown acceptance. Exact Actions pending.

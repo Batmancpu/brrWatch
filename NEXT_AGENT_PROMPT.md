@@ -488,3 +488,8 @@ Batch 12 title transition commit `8e9a28c8699363dcb3fed45bdbee70be32adbca9` pass
 ## Current execution handoff — Batch 14 Dashboard/diagnostics (2026-12-07)
 
 Batch 13 commit `182f2969a239f3dfd13563a8c0e380d1c76a6281` passed exact Android run `47757208551`. Begin Batch 14 from current main. Audit the shared watch renderer/dashboard truthful state, diagnostics, and any safe local previews; preserve exact identity checks, single-read protections, no added notification/contacts/call permissions, and earbuds behavior. Update all handoff documents in the substantive commit, run the exact CI workflow through terminal, inspect/repair failures, then record the final run before Batch 15. Hardware actions, phone notifications, and physical-watch behavior remain unverified unless explicitly tested without unsafe writes.
+
+
+## Current execution handoff — Batch 14 Dashboard/diagnostics (in progress, 2026-12-07)
+
+Batch 13 source `182f2969a239f3dfd13563a8c0e380d1c76a6281` passed run `47757208551`; docs verification is `0487eacaed7f6bfa506c72c32c494cdc718a69d5`. Batch 14 working changes keep the watch renderer phone-only, add separate dashboard connection/battery/time-sync and truthful model/firmware/activity/wallpaper states, and add display-only synthetic notification/call preview cards in Diagnostics with explicit local-only labeling. No new permissions or hardware operations. Added `DashboardSummaryPolicyTest`. Commit with updated handoff, poll exact Actions to terminal, inspect and fix failures, then proceed to Batch 15. Actual watch time display and phone physical UI remain unverified.

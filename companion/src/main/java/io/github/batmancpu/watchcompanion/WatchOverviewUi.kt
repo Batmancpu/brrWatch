@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 
 // Presentation-only widgets. They receive values, never a BLE client.
 @Composable
-internal fun WatchStatusStrip(connection: String, battery: Int?) {
+internal fun WatchStatusStrip(connection: String, battery: Int?, timeSync: String = "—") {
     val colors = MaterialTheme.colorScheme
     val validBattery = battery?.takeIf { it in 0..100 }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -44,6 +44,11 @@ internal fun WatchStatusStrip(connection: String, battery: Int?) {
                         cornerRadius = CornerRadius(size.height / 2))
                 }
             }
+        }
+        Column(Modifier.weight(1f)) {
+            Text("Time sync", style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
+            Text(timeSync, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold,
+                maxLines = 2)
         }
     }
 }

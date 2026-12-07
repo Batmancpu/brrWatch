@@ -492,12 +492,31 @@ class CompanionActivity : ComponentActivity() {
                 }
             }
             Text("Phone-only illustration · not the installed watch face", style = MaterialTheme.typography.bodySmall)
-            WatchStatusStrip(watch.connection, watch.battery)
+            Text(
+                if (connected) "Reported model: ${watch.info["Model"] ?: "Not reported"} · firmware: ${watch.info["Firmware"] ?: "Not reported"}"
+                else "Device model and firmware appear after a verified connection.",
+                style = MaterialTheme.typography.bodySmall
+            )
+            WatchStatusStrip(
+                connection = watch.connection,
+                battery = watch.battery,
+                timeSync = DashboardSummaryPolicy.timeSyncLabel(
+                    watch.autoTimeSyncEnabled, watch.timePending, watch.timeResult
+                )
+            )
         }
         Text("Explore", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            DashboardLink("Health", "Activity readings", Modifier.weight(1f)) { onNavigate(CompanionDestination.HEALTH) }
-            DashboardLink("Customize", "Local wallpapers", Modifier.weight(1f)) { onNavigate(CompanionDestination.CUSTOMIZE) }
+            DashboardLink(
+                "Health",
+                if (watch.dailySummary != null) "Current-connection activity sample" else "No current activity sample",
+                Modifier.weight(1f)
+            ) { onNavigate(CompanionDestination.HEALTH) }
+            DashboardLink(
+                "Customize",
+                localWallpaperName?.let { "Selected: $it · phone only" } ?: "No local wallpaper selected · phone only",
+                Modifier.weight(1f)
+            ) { onNavigate(CompanionDestination.CUSTOMIZE) }
         }
         DashboardLink("Settings", "Read-only watch settings and diagnostics", Modifier.fillMaxWidth()) { onNavigate(CompanionDestination.SETTINGS) }
         Text("Only the observed T700 watch is selectable. Earbuds are ignored; no guessed commands or sensitive phone permissions are used.")
@@ -938,11 +957,40 @@ class CompanionActivity : ComponentActivity() {
     }
 
     @Composable private fun DiagnosticsTab() {
+        var localPreview by rememberSaveable { mutableStateOf("") }
         Text("Copy report is always available at the top. Raw watch bytes are excluded unless you explicitly enable them below.")
         Section("Phone notification privacy") {
             Text("This sideloaded APK does not request Notification Access, SMS, call logs, contacts, or Accessibility privileges. These are unnecessary for the currently implemented watch functions.")
             Text("Guided phone-action checks count only watch-origin packets. No phone notification, message content, or caller data is read.")
             Text("Earbuds and other phone Bluetooth connections are never disconnected.")
+        }
+        Section("Synthetic previews · local only") {
+            Text("These sample cards are drawn only in this screen. They do not create Android notifications, call the watch, or read caller or message data.",
+                style = MaterialTheme.typography.bodySmall)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                GlassOutlineButton(onClick = { localPreview = "notification" }) { Text("Sample notification") }
+                GlassOutlineButton(onClick = { localPreview = "call" }) { Text("Sample call") }
+            }
+            if (localPreview == "notification") {
+                GlassPanel(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text("Synthetic notification preview · phone only", style = MaterialTheme.typography.labelMedium)
+                        Text("Sample app", fontWeight = FontWeight.SemiBold)
+                        Text("This is example content. No notification was received or sent.")
+                    }
+                }
+            } else if (localPreview == "call") {
+                GlassPanel(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text("Synthetic call preview · phone only", style = MaterialTheme.typography.labelMedium)
+                        Text("Sample caller", fontWeight = FontWeight.SemiBold)
+                        Text("This is a static example. No call was received or placed.")
+                    }
+                }
+            }
+            if (localPreview.isNotEmpty()) {
+                GlassOutlineButton(onClick = { localPreview = "" }) { Text("Hide sample preview") }
+            }
         }
         Section("Guided feature checks") {
             Text("Start a check, perform the normal action, then finish. Only watch-origin packet counts are recorded; this does not decode message delivery.")

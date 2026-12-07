@@ -84,3 +84,8 @@ Shared floating header now crossfades title destinations over 180ms (snaps with 
 ### Batch 13 — Settings and contextual entry points
 
 Phone settings retain category groups and multi-term search. Activity goals/readings now appear under the Activity category and route to the established Health screen, keeping local goals and actual watch data in one editing location. Appearance includes a confirmation-based reset for phone-only theme/motion/glass preferences; no watch state is changed. Empty search has an inline clear affordance and the new Activity row has a ring glyph. No brrMusic source copied. Exact run `47757208551` passed; no device-scale/TalkBack validation.
+
+
+### Batch 14 — dashboard status and local diagnostics
+
+The shared watch renderer remains the dashboard focal point and is labeled as a phone-only illustration. Dashboard now surfaces connection, battery and time-sync separately; reported model/firmware; current-connection activity availability; and selected local wallpaper state. Sync text reports only available evidence and still asks the owner to check the physical display after ACK. Diagnostics has static synthetic notification/call sample cards marked phone-only; they create no system notifications/calls and read no phone content. No brrMusic source copied. CI pending; no hardware/physical visual verification.
