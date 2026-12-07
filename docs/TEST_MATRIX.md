@@ -174,3 +174,8 @@ Static audit checked package/version and release verifier, permission allowlist,
 ### Batch 16 signed production release gate (preflight)
 
 Candidate v0.4.9/code 14. Preflight passed on version-prep SHA eea7c2d5d430e9f273803ba190a157926b7c6e38: Android 47759205527 SUCCESS and release 47759205516 SUCCESS (tests, lint, release assembly; publishing skipped). Final release-trigger SHA must pass exact signed workflow. Verify pinned certificate, package/version/SDK, alignment, permission allowlist, SHA-256, release tag and public APK asset. Final publication pending. Physical watch/UI checks remain unavailable.
+
+
+### Batch 16 final signed release verification
+
+Exact release SHA db43976f00f81ee7b26c544feae875960049824c; workflow 47759626220 success (build and publish). Release unit tests, lint, production assembly passed. Signing job verified the established certificate d0a899f5b7e0cc246f1fdb50112b1e1e2e34a28ac5a032b68323e555b25e1153, package io.github.batmancpu.watchcompanion, version 0.4.9/code 14, min SDK 26, target SDK 35, alignment, permission allowlist, no Internet or notification listener, and monotonic version code. Public GitHub Release https://github.com/Batmancpu/brrWatch/releases/tag/v0.4.9 is non-draft/non-prerelease with APK, SHA-256, and version-code assets. APK SHA-256 c636e8433999d77b2989c5d9cad34063833eee9ba9858619b1da79ad16c89776; physical device/TalkBack/screenshots remain unverified.

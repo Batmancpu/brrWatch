@@ -511,6 +511,9 @@ Applied preset-connected material controls across action buttons, panels, switch
 | `8e9a28c8699363dcb3fed45bdbee70be32adbca9` | Android `47756429116` | completed | none | — | success |
 | `8b728e075f672c2a3edc42b7408c85d2f1b0b201` | Android `47757942809` | completed | none | — | success |
 | `70b843ba49a003b4b140802b4bb9dc872cc49c13` | Android `47758588063` | completed | none | — | success |
+| `eea7c2d5d430e9f273803ba190a157926b7c6e38` | Android `47759205527` | completed | none | — | success |
+| `eea7c2d5d430e9f273803ba190a157926b7c6e38` | Signed T700 release `47759205516` | completed | none | — | success (preflight; publish skipped) |
+| `db43976f00f81ee7b26c544feae875960049824c` | Signed T700 release `47759626220` | completed | none | — | success |
 | `182f2969a239f3dfd13563a8c0e380d1c76a6281` | Android `47757208551` | completed | none | — | success |
 
 
@@ -538,3 +541,8 @@ Source audit reviewed AndroidManifest.xml, debug/release CI and tools/verify-rel
 ## 2026-12-07 — Batch 16 signed release preflight (in progress)
 
 Confirmed latest public release v0.4.8 is non-draft/non-prerelease with direct APK, checksum and version-code assets; v0.4.9 tag does not exist, and no Actions run is active. Candidate bump is 0.4.9/code 14 (from 0.4.8/code 13). Prepared release notes. Version-preparation source eea7c2d5d430e9f273803ba190a157926b7c6e38: Android workflow 47759205527 SUCCESS (tests, debug assemble, metadata/signature/alignment/privacy and artifact upload); release workflow 47759205516 SUCCESS (release unit tests, lint and unsigned production assembly; gated upload/publish skipped). Final README pointer and audit comment in release.yml are now committed with the authorized Release prefix, triggering the final exact signing/publish job. It verifies backup confirmation, pinned permanent certificate, package/SDK/alignment/permissions/checksum/version monotonicity and public release. No key or secret values read. Final workflow pending.
+
+
+## 2026-12-07 — Batch 16 signed production release complete
+
+Published and verified public release [v0.4.9](https://github.com/Batmancpu/brrWatch/releases/tag/v0.4.9), versionCode 14, to exact final SHA db43976f00f81ee7b26c544feae875960049824c. Exact signed-release run 47759626220 completed build and publish jobs successfully. Build passed release unit tests, lint, and release assembly. Publish downloaded the unsigned APK from the same run, confirmed main still equaled the intended SHA, signed and verified the APK, then created the release. The workflow printed certificate SHA-256 d0a899f5b7e0cc246f1fdb50112b1e1e2e34a28ac5a032b68323e555b25e1153; it matches the previous permanent v0.4.8 signing run. It verified package io.github.batmancpu.watchcompanion, versionCode 14/versionName 0.4.9, min SDK 26/target SDK 35, zip alignment, and allowed permissions. Public API reports draft=false/prerelease=false and uploaded assets. APK direct URL: https://github.com/Batmancpu/brrWatch/releases/download/v0.4.9/T700-Companion-v0.4.9.apk; GitHub asset SHA-256 c636e8433999d77b2989c5d9cad34063833eee9ba9858619b1da79ad16c89776; file size 6,908,495 bytes. The .sha256 and version-code.txt assets are also published. No physical watch, time-display, TalkBack, or device screenshot verification was performed.

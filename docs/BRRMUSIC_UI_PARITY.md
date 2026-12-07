@@ -99,3 +99,8 @@ Dashboard status reflows its connection/battery/time-sync summaries into two com
 ### Batch 16 — v0.4.9 release candidate
 
 Release notes consolidate the phone-side Zenith work and retain the physical validation caveats. Candidate package/version is io.github.batmancpu.watchcompanion v0.4.9/code 14; the app's glass/watch/wallpaper rendering remains an Android phone UI and sends no wallpaper to the watch. Version-preparation commit passed Android run 47759205527 and release test/lint/build run 47759205516. Final signed production workflow pending; do not assume a public asset until release/API verification.
+
+
+### Batch 16 — verified production release
+
+Published v0.4.9/code 14 from db43976f00f81ee7b26c544feae875960049824c. Signed workflow 47759626220 passed release tests, lint, assembly, certificate check, alignment, package/SDK and privacy allowlist, and public release publication. Certificate SHA-256 d0a899f5b7e0cc246f1fdb50112b1e1e2e34a28ac5a032b68323e555b25e1153 matches v0.4.8. Public APK https://github.com/Batmancpu/brrWatch/releases/download/v0.4.9/T700-Companion-v0.4.9.apk; SHA-256 c636e8433999d77b2989c5d9cad34063833eee9ba9858619b1da79ad16c89776. Physical-device visual parity and watch operation remain unverified.
