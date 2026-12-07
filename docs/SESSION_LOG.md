@@ -492,16 +492,20 @@ Applied preset-connected material controls across action buttons, panels, switch
 
 ### Workflow ledger
 
-| Commit SHA | Workflow / run | State | Failure / repair | Final result |
-|---|---|---|---|---|
-| `7c6e33c863790c0c1eddfa831a1eb855f462e836` | Android `47678029934` | completed | One test misread Compose Color packing; fixed in `1099fbf1069f8af98d43803da7b0f09fb3df811d` | failed (test only) |
-| `1099fbf1069f8af98d43803da7b0f09fb3df811d` | Android `47678268713` | completed | none | success |
-| `4852fc5582c1076ce88eeae2959da1d703dcde26` | Android `47678841310` | completed | none | success |
-| `8d9303f38dcd028c89a4987d20bdc4f74031cee5` | Android `47679142638` | completed | none | success |
-| `6f07b1ba3249890d1d0a13f226e5597603bbac42` | Android `47679452401` | completed | none | success |
-| `8a346a686c3aa49f83169c28c8aa9fe5311f6999` | Android `47679882344` | completed | none | success |
-| `aaa45d0371e29d7c06a03b67bb45289374625a73` | Android `47750732203` | completed | none | success |
-| `4172b481f53a88a4ab77d493e0497164e089a117` | Android `47751520213` | completed | none | success |
-| `46b11bc8dbc8c623489d7cbc3602b1013c39af00` | Android `47752689468` | completed | none | success |
-| `4b74f6685a13a5fbbc4354a7d2ce7c8e9f975189` | Android `47753925157` | completed | none | success |
-| `c7dc6d543981dab19777c0003841914dd15905e4` | Android `47754761146` | completed | missing gesture/unit imports; duplicate settings-entry declaration | `7081c6ebb5804ab854e604d406be8ec1dbeaf95d` | failed |\n| `8a8435698a22dd400ae993f129addadb96754fc2` | Android `47755354263` | completed | invalid import for member `PointerInputChange.consume` | next repair pending | failed |\n| current repair commit | Android | pending | remove invalid import | — | pending |
+| Commit SHA | Workflow / run | State | Failure | Repair commit | Final result |
+|---|---|---|---|---|---|
+| `7c6e33c863790c0c1eddfa831a1eb855f462e836` | Android `47678029934` | completed | Test misread Compose Color packing | `1099fbf1069f8af98d43803da7b0f09fb3df811d` | failed (test only) |
+| `1099fbf1069f8af98d43803da7b0f09fb3df811d` | Android `47678268713` | completed | none | — | success |
+| `4852fc5582c1076ce88eeae2959da1d703dcde26` | Android `47678841310` | completed | none | — | success |
+| `8d9303f38dcd028c89a4987d20bdc4f74031cee5` | Android `47679142638` | completed | none | — | success |
+| `6f07b1ba3249890d1d0a13f226e5597603bbac42` | Android `47679452401` | completed | none | — | success |
+| `8a346a686c3aa49f83169c28c8aa9fe5311f6999` | Android `47679882344` | completed | none | — | success |
+| `aaa45d0371e29d7c06a03b67bb45289374625a73` | Android `47750732203` | completed | none | — | success |
+| `4172b481f53a88a4ab77d493e0497164e089a117` | Android `47751520213` | completed | none | — | success |
+| `46b11bc8dbc8c623489d7cbc3602b1013c39af00` | Android `47752689468` | completed | none | — | success |
+| `4b74f6685a13a5fbbc4354a7d2ce7c8e9f975189` | Android `47753925157` | completed | none | — | success |
+| `c7dc6d543981dab19777c0003841914dd15905e4` | Android `47754761146` | completed | Missing imports and duplicate `PhoneSettingsEntry` | `7081c6ebb5804ab854e604d406be8ec1dbeaf95d` | failed |
+| `7081c6ebb5804ab854e604d406be8ec1dbeaf95d` | Android `47755066824` | completed | `Dp.roundToPx()` outside Density | `8a8435698a22dd400ae993f129addadb96754fc2` | failed |
+| `8a8435698a22dd400ae993f129addadb96754fc2` | Android `47755354263` | completed | Invalid import for member `PointerInputChange.consume()` | `34f1e1f71e246b2cd6482d0ed89b9d6ff99320bb` | failed |
+| `34f1e1f71e246b2cd6482d0ed89b9d6ff99320bb` | Android `47755594501` | completed | none | — | success |
+

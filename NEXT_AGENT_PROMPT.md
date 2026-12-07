@@ -467,4 +467,4 @@ Batch 9 source `46b11bc8dbc8c623489d7cbc3602b1013c39af00` passed exact run `4775
 
 ## Current execution handoff — Batch 11 (2026-12-07)
 
-Batch 10 commit `4b74f6685a13a5fbbc4354a7d2ce7c8e9f975189`; exact run `47753925157` SUCCESS. Batch 11 adds drag across four tabs, continuous pill movement, release snap, cancellation, preserved tap and navigation isolation, exact dock geometry/indicator mapping, and policy tests. Commit against current main, poll exact Android workflow through terminal, inspect full steps/logs and repair if needed. Batch 12 begins only after success.
+Batch 10 commit `4b74f6685a13a5fbbc4354a7d2ce7c8e9f975189` passed exact run `47753925157`. Batch 11 source commit `c7dc6d543981dab19777c0003841914dd15905e4` was repaired by `34f1e1f71e246b2cd6482d0ed89b9d6ff99320bb`; latest exact run `47755594501` SUCCESS after three compile fixes. Batch 12 headers/transitions is next.
