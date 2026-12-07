@@ -49,3 +49,8 @@ Updated `WatchFacePreview.kt:PremiumWatchRenderer` with low-contrast case rim re
 ### Batch 6 — wallpaper gesture/export geometry
 
 `FaceLab.transformCrop` now keeps the source point beneath the gesture centroid fixed during pinch, combines pan with the same crop coordinate system, and clamps zoom to 1–5 and offsets to -1..1. `WatchFacePreview` delegates gesture updates to this pure function. Existing `cropRect` remains shared by preview and exact-size PNG export, with no upload path. New tests assert anchor preservation, pan direction and bounds; CI pending. Actual photo picker/PNG file output still requires device-side verification.
+
+
+### Batch 7 — activity rings
+
+`ActivityRings.kt` draws the directive-sized concentric rings and provides merged metric/status semantics. `CompanionActivity.HealthTab` binds only existing provisional daily values. Until local phone-only goals are implemented, progress is deliberately not inferred; the visible tracks and copy explain that state. Math is isolated and covered by `ActivityRingMathTest.kt`, including extreme integer values. No brrMusic code/assets/dependencies or watch writes were introduced. CI and on-device appearance remain pending.

@@ -443,3 +443,8 @@ v0.4.1 released from 79572498835f51f8b488f95d7800f3afe65e0947, debug 47304496269
 
 ### v0.4.2 verified publication
 Source 42b28c1fa21d25b1b0c38d0e7fd336116cb7f824; debug run 47305100695 and signed run 47305100882 both SUCCESS. Publish job 144947100793 passed permanent certificate verification/package version 7, public nonprerelease v0.4.2; APK 6535478 bytes, SHA256 99340855b1532f08513c5bf24aa079df054109cd2a5af3fbdcb467d81555c124. 22 annotated test cases; release lint passed. Physical display metadata response and real photo picker/crop validation pending. Owner should connect, opt in to UART observation, request display dimensions once, test photo selection/crop, copy diagnostics and paste privately. No firmware or face upload. https://github.com/Batmancpu/Bluetooth-Devicefier/releases/tag/v0.4.2
+
+
+## Active implementation handoff — 2026-12-07
+
+Continue the authorized Zenith master implementation sequentially on `main`, exact parent only. Last verified source commit is `8a346a686c3aa49f83169c28c8aa9fe5311f6999` (Batch 6, run `47679882344` SUCCESS). Current working batch is Batch 7 activity rings; the new commit will include accessible track-only rings bound to current-connection summary and no hardcoded goals. Poll the exact Actions run for the resulting commit through terminal state, inspect failures, repair and rerun before starting Batch 8. Keep updating this handoff, PROJECT_STATE, SESSION_LOG, BRRMUSIC_UI_PARITY and TEST_MATRIX for each substantive batch. Batches 8–16 and the single public, non-prerelease, permanently signed release are still outstanding. Never rotate signing identity or add unsafe/unverified watch operations. No phone/watch visual or protocol acceptance may be claimed without actual device evidence.

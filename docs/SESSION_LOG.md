@@ -462,3 +462,10 @@ Run `47678029934` for source `7c6e33c863790c0c1eddfa831a1eb855f462e836` failed i
 **Batch 5 CI:** commit `6f07b1ba3249890d1d0a13f226e5597603bbac42`; exact run `47679452401` SUCCESS. Gradle unit tests/debug assembly, signature/alignment/package metadata, privacy assertions, version extraction and APK upload all passed. No phone image picker or actual PNG export tested.
 
 **Batch 6:** Crop pinch now derives a new rectangle from the gesture centroid, scales the vector from centroid to old origin by the zoom factor, applies finger pan, then solves/clamps normalized offsets. Both preview and PNG continue to call shared `FaceLab.cropRect`. Added pure tests for point-under-centroid invariance, pan direction, offset/zoom bounds, retaining existing physical 240×286 tests. Exact CI pending. No phone photo/export or watch hardware interaction.
+
+
+## 2026-12-07 — Batch 6 verified; Batch 7 activity rings
+
+**Batch 6 CI:** commit `8a346a686c3aa49f83169c28c8aa9fe5311f6999`; exact run `47679882344` SUCCESS. Unit tests, debug APK assembly, signature/alignment and package/privacy checks, artifact upload and cleanup passed.
+
+**Batch 7:** Added an accessible 3-ring activity display bound to the current-connection daily summary (steps, energy, distance). With no configured phone goals, rings intentionally render as tracks only; missing watch values remain missing and do not become zero. Added pure progress math tests for absent/invalid values, partial/full, over-goal, bounds and `Long.MAX_VALUE` overflow safety. No watch request, BLE code, retained storage, or permission changed. CI pending. No device screenshot / visual or protocol acceptance claimed.

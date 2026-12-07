@@ -357,3 +357,10 @@ Review of the offline codec found that it selected the correct 120/200-byte limi
 
 ## 2026-12-04 — crop geometry regression coverage
 Updated the pure geometry tests from the obsolete 240×285 estimate to the physical 240×286 profile and added an exact fallback rectangle case. The actual preview and local PNG export already share the same crop geometry; this change aligns regression evidence with the watch-reported dimensions.
+Batch 6 verification: commit `8a346a686c3aa49f83169c28c8aa9fe5311f6999`; exact Actions run `47679882344` completed SUCCESS, including unit tests, debug assembly, signature/alignment, package/privacy validation, artifact upload and cleanup. No physical photo picker/export test.
+
+
+
+## 2026-12-07 — Batch 7 activity rings
+
+Added a concentric activity-ring visual to Health using only the already-received daily summary: outer steps, middle energy, inner distance. Ring tracks use the directive's 280dp reference diameter, 116/84/52dp radii and 28dp strokes with the specified dark tracks and gradients. Since phone-only goals are not yet configured, no progress arcs are drawn and copy states that goals are unset; values are not fabricated. The reusable math accepts only nonnegative values and positive goals, uses overflow-safe integer percentage calculation, bounds rendered progress at one full ring, and keeps exact over-goal percentage text. Accessibility announces the three metrics and track-only status. No BLE behavior, storage, permissions, protocol, or watch behavior changed. Batch 7 CI pending; no physical-device or screenshot validation.

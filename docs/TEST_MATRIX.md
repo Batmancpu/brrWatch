@@ -124,3 +124,8 @@ The crop geometry tests now use the watch-reported 240×286 profile and cover th
 
 ### 2026-12-04 — synthetic display protocol fixture
 The parser's public unit test now generates a synthetic frame instead of embedding the owner's raw watch notifications. It continues to cover the split boundary, command identity, dimensions and malformed lengths/models. Current total remains 37 annotated JUnit tests. CI is pending; no hardware operation was performed.
+
+
+### Batch 7 ring math
+
+Added unit coverage for null/invalid inputs, zero/partial/full progress, exact over-goal percentage with bounded rendering, and `Long.MAX_VALUE` overflow safety. The UI remains track-only while goals are unset. CI run is pending; this does not constitute device rendering or decoded-value validation.
